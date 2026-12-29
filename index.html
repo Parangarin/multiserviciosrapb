@@ -7,15 +7,15 @@
   <style>
     :root {
       --bg-dark: #0b1320;
-      --bg-card: #131f33;
       --bg-surface: #f1f5f9;
       --text-main: #0f172a;
       --text-muted: #475569;
       --accent-blue: #1d4ed8;
       --accent-amber: #f59e0b;
-      --accent-amber-hover: #d97706;
       --whatsapp: #16a34a;
       --whatsapp-hover: #15803d;
+      --maps: #2563eb;
+      --maps-hover: #1d4ed8;
       --border: #cbd5e1;
       --white: #ffffff;
     }
@@ -29,45 +29,50 @@
       line-height: 1.5;
     }
 
-    /* ENCABEZADO / PORTADA TÉCNICA */
+    /* ENCABEZADO CON FOTO DE PORTADA DE GOOGLE DRIVE */
     header {
-      background: linear-gradient(135deg, #090f1a 0%, #162844 60%, #1e3a8a 100%);
+      background-color: #090f1a;
+      background-image: 
+        linear-gradient(180deg, rgba(9, 15, 26, 0.72) 0%, rgba(11, 19, 32, 0.88) 100%),
+        url('https://lh3.googleusercontent.com/d/15CeQmlNQeztQmvqvoiq2HfpTp3oQNO8r=w1600');
+      background-size: cover;
+      background-position: center;
       color: var(--white);
-      padding: 36px 18px 42px;
+      padding: 44px 18px 48px;
       text-align: center;
       border-bottom: 4px solid var(--accent-amber);
       position: relative;
-      overflow: hidden;
     }
     .header-inner {
       max-width: 960px;
       margin: 0 auto;
-      position: relative;
-      z-index: 2;
     }
     .brand-badge {
       display: inline-block;
-      background: rgba(245, 158, 11, 0.18);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      padding: 5px 14px;
+      background: rgba(245, 158, 11, 0.22);
+      color: #fcd34d;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      padding: 5px 15px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.5px;
       margin-bottom: 12px;
+      backdrop-filter: blur(4px);
     }
     header h1 {
       margin: 0 0 10px;
-      font-size: clamp(26px, 5vw, 38px);
+      font-size: clamp(28px, 5.5vw, 42px);
       font-weight: 800;
       letter-spacing: -0.5px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
     }
     header p.subtitle {
-      margin: 0 auto 24px;
-      max-width: 620px;
+      margin: 0 auto 26px;
+      max-width: 640px;
       font-size: clamp(15px, 2.8vw, 18px);
-      color: #cbd5e1;
+      color: #e2e8f0;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
     }
     .hero-actions {
       display: flex;
@@ -80,10 +85,10 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 22px;
+      padding: 12px 20px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14.5px;
       text-decoration: none;
       border: none;
       cursor: pointer;
@@ -93,16 +98,22 @@
     .btn-wa {
       background-color: var(--whatsapp);
       color: var(--white);
-      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.4);
     }
     .btn-wa:hover { background-color: var(--whatsapp-hover); }
     .btn-tiktok {
       background-color: #000000;
       color: var(--white);
-      border: 1px solid #334155;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      border: 1px solid #475569;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
     }
     .btn-tiktok:hover { background-color: #1e293b; }
+    .btn-maps {
+      background-color: var(--maps);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+    .btn-maps:hover { background-color: var(--maps-hover); }
 
     /* CONTENEDOR PRINCIPAL */
     main {
@@ -111,7 +122,7 @@
       padding: 24px 16px 48px;
     }
 
-    /* SECCIÓN DE SERVICIOS Y TIKTOK */
+    /* SECCIÓN DE SERVICIOS Y UBICACIÓN */
     .services-card {
       background: var(--white);
       border-radius: 16px;
@@ -146,6 +157,13 @@
       border-left: 4px solid var(--accent-blue);
       border-radius: 10px;
       padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .service-item.location-item {
+      border-left-color: var(--accent-amber);
+      background: #fffbeb;
     }
     .service-item strong {
       display: block;
@@ -157,6 +175,15 @@
       font-size: 13.5px;
       color: var(--text-muted);
     }
+    .inline-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+    .inline-link:hover { text-decoration: underline; }
 
     /* BARRA DE FILTROS Y BÚSQUEDA DEL CATÁLOGO */
     .catalog-controls {
@@ -249,7 +276,7 @@
       box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1);
     }
     .product-img-wrap {
-      height: 170px;
+      height: 190px;
       background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
       display: flex;
       align-items: center;
@@ -291,7 +318,7 @@
       position: absolute;
       bottom: 10px;
       left: 10px;
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.85);
       color: var(--white);
       padding: 3px 9px;
       border-radius: 6px;
@@ -367,10 +394,12 @@
       background: var(--bg-dark);
       color: #94a3b8;
       text-align: center;
-      padding: 24px 16px;
+      padding: 26px 16px;
       font-size: 13.5px;
     }
     footer strong { color: var(--white); }
+    footer a { color: #fbbf24; text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -384,32 +413,49 @@
         <a id="btnWaGeneral" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
           📲 Consultar por WhatsApp
         </a>
+        <a id="btnMapsHeader" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-maps">
+          📍 Ubicación del Taller
+        </a>
         <a id="btnTiktok" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-tiktok">
-          🎵 Ver reparaciones en TikTok
+          🎵 Reparaciones en TikTok
         </a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- SERVICIOS TÉCNICOS -->
+    <!-- SERVICIOS TÉCNICOS Y UBICACIÓN -->
     <section class="services-card">
       <div class="services-header">
-        <h2>🔧 Nuestros Servicios Técnicos</h2>
-        <span style="font-size: 13.5px; color: #475569;">Diagnóstico y reparación profesional</span>
+        <h2>🔧 Servicios Técnicos y Ubicación</h2>
+        <span style="font-size: 13.5px; color: #475569;">Atención personalizada en Managua</span>
       </div>
       <div class="services-grid">
         <div class="service-item">
-          <strong>🔌 Reparación Electrónica</strong>
-          <span>Diagnóstico y reparación de tarjetas electrónicas, fuentes de poder, equipos de audio y dispositivos del hogar.</span>
+          <div>
+            <strong>🔌 Reparación Electrónica</strong>
+            <span>Diagnóstico y reparación de tarjetas electrónicas, fuentes de poder, equipos de audio y dispositivos del hogar.</span>
+          </div>
         </div>
         <div class="service-item">
-          <strong>🛠️ Mantenimiento Preventivo</strong>
-          <span>Limpieza interna, cambio de pasta térmica, lubricación y ajuste de componentes para alargar la vida útil de tus equipos.</span>
+          <div>
+            <strong>🛠️ Mantenimiento Preventivo</strong>
+            <span>Limpieza interna, cambio de pasta térmica, lubricación y ajuste de componentes para prolongar la vida de tus equipos.</span>
+          </div>
         </div>
         <div class="service-item">
-          <strong>📹 Trabajos Documentados</strong>
-          <span>Conocé nuestro proceso real de reparación paso a paso en nuestra cuenta oficial de TikTok.</span>
+          <div>
+            <strong>📹 Trabajos en TikTok</strong>
+            <span>Mirá nuestras reparaciones reales paso a paso en nuestro perfil oficial antes de traer tu equipo.</span>
+          </div>
+          <a id="linkTiktokCard" href="#" target="_blank" rel="noopener noreferrer" class="inline-link">Ver videos en @multiservicios.rapb →</a>
+        </div>
+        <div class="service-item location-item">
+          <div>
+            <strong>📍 Visitanos en el Taller</strong>
+            <span>Abrí la ruta directa en Google Maps para llegar sin perderte o coordiná tu entrega por WhatsApp.</span>
+          </div>
+          <a id="linkMapsCard" href="#" target="_blank" rel="noopener noreferrer" class="inline-link" style="color: #b45309;">Abrir ubicación en Google Maps →</a>
         </div>
       </div>
     </section>
@@ -435,20 +481,25 @@
   </main>
 
   <footer>
-    <strong>Multiservicios RAPB</strong> · Managua, Nicaragua<br>
+    <strong>Multiservicios RAPB</strong> · Managua, Nicaragua · <a id="linkMapsFooter" href="#" target="_blank" rel="noopener noreferrer">📍 Ver en Google Maps</a><br>
     Precios expresados en Córdobas (C$) · Consultá disponibilidad y entregas por WhatsApp.
   </footer>
 
   <script>
     // =========================================================================
-    // 👇 CONFIGURACIÓN DE MULTISERVICIOS RAPB (EDITÁ AQUÍ SI CAMBIÁS ALGO) 👇
+    // 👇 CONFIGURACIÓN DE MULTISERVICIOS RAPB 👇
     const WHATSAPP_NUMERO = "50589475333";
     const TIKTOK_URL = "https://www.tiktok.com/@multiservicios.rapb?_r=1&_t=ZS-9CcJBb0OjhA";
+    const MAPS_URL = "https://maps.app.goo.gl/5djfsRYHnT1s2RZk6";
     const SHEET_ID = "1-2FO8dw62bwP49GBGodkwSq9z7N1C32EC0CJiPcQGnc";
     const SHEET_GID = "0";
     // =========================================================================
 
     document.getElementById("btnTiktok").href = TIKTOK_URL;
+    document.getElementById("linkTiktokCard").href = TIKTOK_URL;
+    document.getElementById("btnMapsHeader").href = MAPS_URL;
+    document.getElementById("linkMapsCard").href = MAPS_URL;
+    document.getElementById("linkMapsFooter").href = MAPS_URL;
     document.getElementById("btnWaGeneral").href =
       `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent("Hola Multiservicios RAPB, me gustaría hacer una consulta sobre sus servicios o productos.")}`;
 
@@ -461,29 +512,38 @@
       const limpio = url.trim();
       const matchDrive = limpio.match(/\/d\/([a-zA-Z0-9_-]+)/) || limpio.match(/[?&]id=([a-zA-Z0-9_-]+)/);
       if (matchDrive && matchDrive[1]) {
-        return `https://lh3.googleusercontent.com/d/${matchDrive[1]}=w600`;
+        return `https://lh3.googleusercontent.com/d/${matchDrive[1]}=w800`;
       }
       return limpio;
     }
 
-    // Formatea el precio en Córdobas (C$)
-    function formatearCordobas(valor) {
-      const num = parseFloat(String(valor).replace(/[^0-9.]/g, ""));
+    // Normaliza texto de categoría (ej. "oficina" y "Oficina" -> "Oficina")
+    function normalizarCategoria(cat) {
+      if (!cat) return "General";
+      const limpio = cat.trim();
+      if (!limpio) return "General";
+      return limpio.charAt(0).toUpperCase() + limpio.slice(1).toLowerCase();
+    }
+
+    // Formatea el precio en Córdobas (C$) leyendo tanto valor numérico como texto formateado
+    function formatearCordobas(celda) {
+      if (!celda) return "Consultar";
+      const bruto = (celda.v !== null && celda.v !== undefined) ? celda.v : (celda.f || "");
+      const num = typeof bruto === "number" ? bruto : parseFloat(String(bruto).replace(/[^0-9.]/g, ""));
       if (isNaN(num)) return "Consultar";
       return "C$ " + num.toLocaleString("es-NI", { minimumFractionDigits: num % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
     }
 
-    // Descarga los datos en vivo desde Google Sheets (Visualización JSON pública)
+    // Descarga los datos en vivo desde Google Sheets
     async function cargarInventario() {
       const contenedor = document.getElementById("contenedorProductos");
       contenedor.innerHTML = `<div class="status-msg">⏳ Actualizando catálogo desde Google Sheets...</div>`;
 
-      const endpoint = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${SHEET_GID}`;
+      const endpoint = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${SHEET_GID}&t=${Date.now()}`;
 
       try {
         const resp = await fetch(endpoint);
         const texto = await resp.text();
-        // Extraer el objeto JSON de la respuesta de Google Visualization
         const jsonStr = texto.substring(texto.indexOf("{"), texto.lastIndexOf("}") + 1);
         const data = JSON.parse(jsonStr);
 
@@ -491,18 +551,20 @@
         inventario = filas
           .map(r => {
             const c = r.c || [];
-            const val = (idx) => (c[idx] && c[idx].v !== null && c[idx].v !== undefined) ? String(c[idx].v).trim() : "";
+            // Usa texto formateado (.f) para códigos largos para evitar notación científica
+            const valCodigo = c[0] ? (c[0].f ? String(c[0].f).trim() : (c[0].v !== null && c[0].v !== undefined ? String(c[0].v).trim() : "")) : "";
+            const valTexto = (idx) => (c[idx] && c[idx].v !== null && c[idx].v !== undefined) ? String(c[idx].v).trim() : "";
+
             return {
-              codigo: val(0),
-              producto: val(1),
-              categoria: val(2) || "General",
-              descripcion: val(3),
-              precio: val(4),
-              estado: val(5) || "Disponible",
-              foto: normalizarFoto(val(6))
+              codigo: valCodigo,
+              producto: valTexto(1),
+              categoria: normalizarCategoria(valTexto(2)),
+              descripcion: valTexto(3),
+              precioTexto: formatearCordobas(c[4]),
+              estado: valTexto(5) || "Disponible",
+              foto: normalizarFoto(valTexto(6))
             };
           })
-          // Filtrar filas vacías o la fila de encabezado si Google la incluyó como dato
           .filter(item => item.producto && item.producto.toLowerCase() !== "producto");
 
         generarCategorias();
@@ -520,6 +582,7 @@
     function generarCategorias() {
       const box = document.getElementById("contenedorCategorias");
       const unicas = ["Todas", ...new Set(inventario.map(i => i.categoria).filter(Boolean))];
+      if (!unicas.includes(categoriaActiva)) categoriaActiva = "Todas";
       box.innerHTML = "";
 
       unicas.forEach(cat => {
@@ -542,7 +605,7 @@
       const termino = document.getElementById("inputBuscar").value.trim().toLowerCase();
 
       const filtrados = inventario.filter(item => {
-        const coincideCat = categoriaActiva === "Todas" || item.categoria.toLowerCase() === categoriaActiva.toLowerCase();
+        const coincideCat = categoriaActiva === "Todas" || item.categoria === categoriaActiva;
         const coincideTexto =
           item.producto.toLowerCase().includes(termino) ||
           item.descripcion.toLowerCase().includes(termino) ||
@@ -561,8 +624,7 @@
 
       filtrados.forEach(item => {
         const esAgotado = item.estado.toLowerCase().includes("agotado");
-        const precioTexto = formatearCordobas(item.precio);
-        const mensajeWa = `Hola Multiservicios RAPB, me interesa este producto de su catálogo:\n• *${item.producto}* (${precioTexto})${item.codigo ? `\n• Código: ${item.codigo}` : ""}`;
+        const mensajeWa = `Hola Multiservicios RAPB, me interesa este producto de su catálogo:\n• *${item.producto}* (${item.precioTexto})${item.codigo ? `\n• Código: ${item.codigo}` : ""}`;
         const linkWa = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensajeWa)}`;
 
         const card = document.createElement("article");
@@ -583,7 +645,7 @@
             <h3 class="product-title">${item.producto}</h3>
             <p class="product-desc">${item.descripcion || "Artículo disponible en Multiservicios RAPB."}</p>
             <div class="product-footer">
-              <div class="product-price">${precioTexto}</div>
+              <div class="product-price">${item.precioTexto}</div>
               <a href="${linkWa}" target="_blank" rel="noopener noreferrer" class="btn-order ${esAgotado ? "disabled" : ""}">
                 ${esAgotado ? "Agotado" : "📲 Pedir"}
               </a>
