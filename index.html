@@ -3,78 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Multiservicios RAPB | Reparaciones Electrónicas y Productos</title>
+  <title>Multiservicios RAPB | Catálogo y Reparaciones Electrónicas</title>
   <style>
     :root {
-      --bg-dark: #0b1320;
-      --bg-surface: #f1f5f9;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --accent-blue: #1d4ed8;
-      --accent-amber: #f59e0b;
-      --whatsapp: #16a34a;
-      --whatsapp-hover: #15803d;
-      --maps: #2563eb;
-      --maps-hover: #1d4ed8;
-      --border: #cbd5e1;
-      --white: #ffffff;
+      --primary: #0f172a;
+      --secondary: #1e3a8a;
+      --accent: #eab308;
+      --accent-hover: #ca8a04;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #16a34a;
+      --whatsapp: #25d366;
     }
-
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-surface);
-      color: var(--text-main);
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
       line-height: 1.5;
     }
-
-    /* ENCABEZADO CON FOTO DE PORTADA DE GOOGLE DRIVE */
     header {
-      background-color: #090f1a;
-      background-image: 
-        linear-gradient(180deg, rgba(9, 15, 26, 0.72) 0%, rgba(11, 19, 32, 0.88) 100%),
-        url('https://lh3.googleusercontent.com/d/15CeQmlNQeztQmvqvoiq2HfpTp3oQNO8r=w1600');
-      background-size: cover;
-      background-position: center;
-      color: var(--white);
-      padding: 44px 18px 48px;
+      background: linear-gradient(rgba(15, 23, 42, 0.82), rgba(30, 58, 138, 0.88)),
+                  url('https://lh3.googleusercontent.com/d/15CeQmlNQeztQmvqvoiq2HfpTp3oQNO8r=w1200') center/cover no-repeat;
+      color: #ffffff;
+      padding: 42px 20px;
       text-align: center;
-      border-bottom: 4px solid var(--accent-amber);
-      position: relative;
-    }
-    .header-inner {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    .brand-badge {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.22);
-      color: #fcd34d;
-      border: 1px solid rgba(251, 191, 36, 0.55);
-      padding: 5px 15px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      margin-bottom: 12px;
-      backdrop-filter: blur(4px);
+      border-bottom: 4px solid var(--accent);
     }
     header h1 {
-      margin: 0 0 10px;
-      font-size: clamp(28px, 5.5vw, 42px);
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      margin: 0 0 8px 0;
+      font-size: 30px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
     }
-    header p.subtitle {
-      margin: 0 auto 26px;
-      max-width: 640px;
-      font-size: clamp(15px, 2.8vw, 18px);
+    header h1 span { color: var(--accent); }
+    header p {
+      margin: 0 auto 22px auto;
+      max-width: 600px;
       color: #e2e8f0;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+      font-size: 16px;
     }
-    .hero-actions {
+    .header-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
@@ -83,749 +55,493 @@
     .btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 8px;
-      padding: 12px 20px;
+      padding: 11px 20px;
       border-radius: 10px;
       font-weight: 700;
       font-size: 14.5px;
       text-decoration: none;
-      border: none;
       cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.2s ease;
+      border: none;
+      transition: transform 0.15s, opacity 0.15s;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-wa {
-      background-color: var(--whatsapp);
-      color: var(--white);
-      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.4);
-    }
-    .btn-wa:hover { background-color: var(--whatsapp-hover); }
-    .btn-tiktok {
-      background-color: #000000;
-      color: var(--white);
-      border: 1px solid #475569;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-    }
-    .btn-tiktok:hover { background-color: #1e293b; }
-    .btn-maps {
-      background-color: var(--maps);
-      color: var(--white);
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
-    }
-    .btn-maps:hover { background-color: var(--maps-hover); }
-
-    /* CONTENEDOR PRINCIPAL */
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-wa { background-color: var(--whatsapp); color: #0f172a; }
+    .btn-tiktok { background-color: #000000; color: #ffffff; border: 1px solid #334155; }
+    .btn-maps { background-color: var(--accent); color: #0f172a; }
+    
     main {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 24px 16px 48px;
+      padding: 20px 16px 50px;
     }
-
-    /* SECCIÓN DE SERVICIOS Y UBICACIÓN */
-    .services-card {
-      background: var(--white);
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 26px;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
-      border: 1px solid #e2e8f0;
-    }
-    .services-header {
+    .services-bar {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 12px;
-    }
-    .services-header h2 {
-      margin: 0;
-      font-size: 20px;
-      color: var(--bg-dark);
-    }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      justify-content: space-between;
       gap: 14px;
+      border-left: 5px solid var(--accent);
     }
-    .service-item {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-left: 4px solid var(--accent-blue);
-      border-radius: 10px;
-      padding: 14px;
+    .services-bar h2 {
+      margin: 0 0 4px 0;
+      font-size: 18px;
+      color: var(--primary);
+    }
+    .services-bar p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .controls {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-    }
-    .service-item.location-item {
-      border-left-color: var(--accent-amber);
-      background: #fffbeb;
-    }
-    .service-item strong {
-      display: block;
-      font-size: 15.5px;
-      margin-bottom: 4px;
-      color: var(--bg-dark);
-    }
-    .service-item span {
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-    .inline-link {
-      display: inline-block;
-      margin-top: 10px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--accent-blue);
-      text-decoration: none;
-    }
-    .inline-link:hover { text-decoration: underline; }
-
-    /* BARRA DE FILTROS Y BÚSQUEDA DEL CATÁLOGO */
-    .catalog-controls {
-      background: var(--white);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
-      border: 1px solid #e2e8f0;
-    }
-    .catalog-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
       gap: 12px;
-      margin-bottom: 14px;
-    }
-    .catalog-top h2 {
-      margin: 0;
-      font-size: 21px;
+      margin-bottom: 22px;
     }
     .search-box {
-      display: flex;
-      gap: 8px;
-      flex: 1;
-      min-width: 240px;
-      max-width: 420px;
-    }
-    .search-box input {
       width: 100%;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      padding: 13px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
       font-size: 15px;
+      background: #ffffff;
       outline: none;
     }
-    .search-box input:focus {
-      border-color: var(--accent-blue);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
-    }
-    .btn-refresh {
-      background: #e2e8f0;
-      color: #1e293b;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 14px;
-    }
-    .btn-refresh:hover { background: #cbd5e1; }
-
-    .category-chips {
+    .search-box:focus { border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12); }
+    .categories {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
-    .chip {
-      background: #e2e8f0;
-      color: #1e293b;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 999px;
+    .cat-btn {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      padding: 8px 16px;
+      border-radius: 20px;
       font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-    .chip.active {
-      background: var(--bg-dark);
-      color: var(--white);
+    .cat-btn.active {
+      background: var(--primary);
+      color: var(--accent);
+      border-color: var(--primary);
     }
-
-    /* CUADRÍCULA DE PRODUCTOS */
-    .products-grid {
+    .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 18px;
     }
-    .product-card {
-      background: var(--white);
+    .card {
+      background: var(--card);
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.07);
       display: flex;
       flex-direction: column;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      border: 1px solid #e2e8f0;
     }
-    .product-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1);
-    }
-    .product-img-wrap {
-      height: 200px;
+    .img-wrap {
+      height: 190px;
       background: #f8fafc;
-      border-bottom: 1px solid #e2e8f0;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      overflow: hidden;
+      border-bottom: 1px solid #e2e8f0;
+      cursor: pointer;
     }
-    .product-img-wrap.clickable {
-      cursor: zoom-in;
-    }
-    .product-img-wrap img {
+    .img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       padding: 8px;
-      transition: transform 0.2s ease;
-    }
-    .product-img-wrap.clickable:hover img {
-      transform: scale(1.04);
     }
     .zoom-hint {
       position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: rgba(15, 23, 42, 0.72);
+      bottom: 8px;
+      right: 8px;
+      background: rgba(15, 23, 42, 0.75);
       color: #ffffff;
       font-size: 11px;
       padding: 3px 8px;
-      border-radius: 6px;
+      border-radius: 12px;
       pointer-events: none;
     }
-    .placeholder-icon {
-      font-size: 48px;
-      opacity: 0.75;
+    .no-img {
+      font-size: 46px;
+      color: #94a3b8;
+      cursor: default;
     }
-    .badge-estado {
+    .badge {
       position: absolute;
       top: 10px;
-      right: 10px;
+      left: 10px;
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: 20px;
       font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.3px;
     }
-    .estado-disponible {
-      background: #dcfce7;
-      color: #166534;
-      border: 1px solid #86efac;
-    }
-    .estado-agotado {
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fca5a5;
-    }
-    .badge-cat {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      background: rgba(15, 23, 42, 0.85);
-      color: var(--white);
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-    }
-
-    .product-body {
-      padding: 16px;
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-out { background: #fee2e2; color: #991b1b; }
+    .card-body {
+      padding: 15px;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
-    .product-code {
+    .cat-tag {
       font-size: 11.5px;
-      color: #64748b;
+      font-weight: 700;
+      color: var(--secondary);
+      text-transform: uppercase;
       margin-bottom: 4px;
-      font-family: monospace;
     }
-    .product-title {
-      margin: 0 0 6px;
+    .card-title {
+      margin: 0 0 6px 0;
       font-size: 17px;
       font-weight: 700;
-      color: var(--bg-dark);
+      color: var(--primary);
     }
-    .product-desc {
-      margin: 0 0 14px;
+    .card-desc {
+      margin: 0 0 12px 0;
       font-size: 13.5px;
-      color: var(--text-muted);
+      color: var(--muted);
       flex: 1;
     }
-    .product-footer {
-      border-top: 1px solid #f1f5f9;
-      padding-top: 12px;
+    .card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
     }
-    .product-price {
-      font-size: 20px;
+    .price {
+      font-size: 18px;
       font-weight: 800;
-      color: var(--accent-blue);
+      color: var(--primary);
     }
     .btn-order {
-      background: var(--whatsapp);
-      color: var(--white);
-      padding: 9px 14px;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 8px 14px;
       border-radius: 8px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
-    .btn-order:hover { background: var(--whatsapp-hover); }
+    .btn-order:hover { background: var(--secondary); }
     .btn-order.disabled {
-      background: #94a3b8;
+      background: #cbd5e1;
+      color: #64748b;
       pointer-events: none;
     }
-
     .status-msg {
       text-align: center;
-      padding: 36px 16px;
-      background: var(--white);
-      border-radius: 14px;
-      color: var(--text-muted);
-      border: 1px dashed #cbd5e1;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 16px;
     }
-
-    /* VENTANA MODAL / LIGHTBOX PARA VER FOTO EN GRANDE */
-    .modal-overlay {
+    /* Modal de foto ampliada */
+    .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(9, 15, 26, 0.88);
-      z-index: 9999;
+      background: rgba(15, 23, 42, 0.85);
+      z-index: 1000;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      backdrop-filter: blur(4px);
     }
-    .modal-overlay.open {
-      display: flex;
-    }
+    .modal.open { display: flex; }
     .modal-box {
-      background: var(--white);
+      background: #ffffff;
       border-radius: 16px;
-      max-width: 680px;
+      max-width: 560px;
       width: 100%;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-      animation: popIn 0.18s ease-out;
-    }
-    @keyframes popIn {
-      from { transform: scale(0.94); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-    .modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-      background: var(--bg-dark);
-      color: var(--white);
-    }
-    .modal-top strong {
-      font-size: 16px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
     }
     .modal-close {
-      background: rgba(255, 255, 255, 0.15);
-      color: var(--white);
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #ffffff;
       border: none;
       width: 34px;
       height: 34px;
-      border-radius: 8px;
+      border-radius: 50%;
       font-size: 18px;
-      font-weight: 700;
       cursor: pointer;
     }
-    .modal-close:hover { background: rgba(255, 255, 255, 0.3); }
-    .modal-img-area {
-      background: #0f172a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      max-height: 70vh;
-    }
-    .modal-img-area img {
-      max-width: 100%;
-      max-height: 70vh;
+    .modal-img {
+      width: 100%;
+      max-height: 65vh;
       object-fit: contain;
+      background: #f8fafc;
+      display: block;
     }
-    .modal-bottom {
-      padding: 14px 18px;
+    .modal-info {
+      padding: 16px 20px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      background: var(--white);
+      flex-wrap: wrap;
     }
-    .modal-info p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-    .modal-info .modal-price {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--accent-blue);
-    }
-
     footer {
-      background: var(--bg-dark);
-      color: #94a3b8;
       text-align: center;
-      padding: 26px 16px;
+      padding: 24px 16px;
+      background: var(--primary);
+      color: #94a3b8;
       font-size: 13.5px;
     }
-    footer strong { color: var(--white); }
-    footer a { color: #fbbf24; text-decoration: none; font-weight: 600; }
-    footer a:hover { text-decoration: underline; }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="header-inner">
-      <div class="brand-badge">⚡ TALLER TÉCNICO Y TIENDA</div>
-      <h1>Multiservicios RAPB</h1>
-      <p class="subtitle">Soluciones técnicas, reparaciones electrónicas y productos disponibles para tu hogar y negocio.</p>
-      <div class="hero-actions">
-        <a id="btnWaGeneral" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
-          📲 Consultar por WhatsApp
-        </a>
-        <a id="btnMapsHeader" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-maps">
-          📍 Ubicación del Taller
-        </a>
-        <a id="btnTiktok" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-tiktok">
-          🎵 Reparaciones en TikTok
-        </a>
-      </div>
+<header>
+  <h1>Multiservicios <span>RAPB</span></h1>
+  <p>Reparaciones electrónicas profesionales, mantenimiento técnico y venta de artículos seleccionados.</p>
+  <div class="header-actions">
+    <a href="https://wa.me/50589475333?text=Hola%20Multiservicios%20RAPB,%20me%20gustar%C3%ADa%20consultar%20por%20un%20servicio%20o%20art%C3%ADculo." target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+      📲 Consultar por WhatsApp
+    </a>
+    <a href="https://www.tiktok.com/@multiservicios.rapb?_r=1&_t=ZS-9CcJBb0OjhA" target="_blank" rel="noopener noreferrer" class="btn btn-tiktok">
+      🎵 Ver reparaciones en TikTok
+    </a>
+    <a href="https://maps.app.goo.gl/5djfsRYHnT1s2RZk6" target="_blank" rel="noopener noreferrer" class="btn btn-maps">
+      📍 Ubicación del Taller
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="services-bar">
+    <div>
+      <h2>🔧 Servicio Técnico y Reparaciones Electrónicas</h2>
+      <p>Diagnóstico y reparación de equipos electrónicos. Mirá nuestros trabajos reales en TikTok o visitanos directamente en el taller.</p>
     </div>
-  </header>
+    <a href="https://maps.app.goo.gl/5djfsRYHnT1s2RZk6" target="_blank" rel="noopener noreferrer" class="btn btn-maps">
+      🗺️ Cómo llegar (Maps)
+    </a>
+  </section>
 
-  <main>
-    <!-- SERVICIOS TÉCNICOS Y UBICACIÓN -->
-    <section class="services-card">
-      <div class="services-header">
-        <h2>🔧 Servicios Técnicos y Ubicación</h2>
-        <span style="font-size: 13.5px; color: #475569;">Atención personalizada en Managua</span>
-      </div>
-      <div class="services-grid">
-        <div class="service-item">
-          <div>
-            <strong>🔌 Reparación Electrónica</strong>
-            <span>Diagnóstico y reparación de tarjetas electrónicas, fuentes de poder, equipos de audio y dispositivos del hogar.</span>
-          </div>
-        </div>
-        <div class="service-item">
-          <div>
-            <strong>🛠️ Mantenimiento Preventivo</strong>
-            <span>Limpieza interna, cambio de pasta térmica, lubricación y ajuste de componentes para prolongar la vida de tus equipos.</span>
-          </div>
-        </div>
-        <div class="service-item">
-          <div>
-            <strong>📹 Trabajos en TikTok</strong>
-            <span>Mirá nuestras reparaciones reales paso a paso en nuestro perfil oficial antes de traer tu equipo.</span>
-          </div>
-          <a id="linkTiktokCard" href="#" target="_blank" rel="noopener noreferrer" class="inline-link">Ver videos en @multiservicios.rapb →</a>
-        </div>
-        <div class="service-item location-item">
-          <div>
-            <strong>📍 Visitanos en el Taller</strong>
-            <span>Abrí la ruta directa en Google Maps para llegar sin perderte o coordiná tu entrega por WhatsApp.</span>
-          </div>
-          <a id="linkMapsCard" href="#" target="_blank" rel="noopener noreferrer" class="inline-link" style="color: #b45309;">Abrir ubicación en Google Maps →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTROLES DEL CATÁLOGO EN VIVO -->
-    <section class="catalog-controls">
-      <div class="catalog-top">
-        <h2>🛒 Artículos Disponibles</h2>
-        <div class="search-box">
-          <input type="text" id="inputBuscar" placeholder="Buscar producto o código...">
-          <button type="button" id="btnRecargar" class="btn btn-refresh" title="Actualizar inventario">🔄</button>
-        </div>
-      </div>
-      <div id="contenedorCategorias" class="category-chips">
-        <button type="button" class="chip active" data-cat="Todas">Todas</button>
-      </div>
-    </section>
-
-    <!-- LISTA DE PRODUCTOS DESDE GOOGLE SHEETS -->
-    <section id="contenedorProductos">
-      <div class="status-msg">⏳ Cargando inventario actualizado desde el taller...</div>
-    </section>
-  </main>
-
-  <!-- VENTANA EMERGENTE PARA VER FOTO EN GRANDE -->
-  <div id="modalFoto" class="modal-overlay" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-top">
-        <strong id="modalTitulo">Detalle del artículo</strong>
-        <button type="button" id="btnCerrarModal" class="modal-close" title="Cerrar">✕</button>
-      </div>
-      <div class="modal-img-area">
-        <img id="modalImg" src="" alt="Vista ampliada">
-      </div>
-      <div class="modal-bottom">
-        <div class="modal-info">
-          <p id="modalDesc"></p>
-          <div class="modal-price" id="modalPrecio"></div>
-        </div>
-        <a id="modalBtnPedir" href="#" target="_blank" rel="noopener noreferrer" class="btn-order">
-          📲 Pedir por WhatsApp
-        </a>
-      </div>
-    </div>
+  <div class="controls">
+    <input type="search" id="searchInput" class="search-box" placeholder="🔍 Buscar producto por nombre, descripción o código...">
+    <div id="categoryBar" class="categories"></div>
   </div>
 
-  <footer>
-    <strong>Multiservicios RAPB</strong> · Managua, Nicaragua · <a id="linkMapsFooter" href="#" target="_blank" rel="noopener noreferrer">📍 Ver en Google Maps</a><br>
-    Precios expresados en Córdobas (C$) · Consultá disponibilidad y entregas por WhatsApp.
-  </footer>
+  <div id="statusMsg" class="status-msg">Cargando inventario disponible...</div>
+  <div id="catalogGrid" class="grid"></div>
+</main>
 
-  <script>
-    // =========================================================================
-    // 👇 CONFIGURACIÓN DE MULTISERVICIOS RAPB 👇
-    const WHATSAPP_NUMERO = "50589475333";
-    const TIKTOK_URL = "https://www.tiktok.com/@multiservicios.rapb?_r=1&_t=ZS-9CcJBb0OjhA";
-    const MAPS_URL = "https://maps.app.goo.gl/5djfsRYHnT1s2RZk6";
-    const SHEET_ID = "1X6RugWJXGzowv_zUu8cZR_y-0Ind7YSt7RlDxVZvPOM";
-    const SHEET_GID = "0";
-    // =========================================================================
+<!-- Ventana emergente para ampliar fotos -->
+<div id="photoModal" class="modal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <img id="modalImg" class="modal-img" src="" alt="">
+    <div class="modal-info">
+      <div>
+        <h3 id="modalTitle" style="margin:0 0 4px 0;font-size:18px;color:var(--primary)"></h3>
+        <p id="modalDesc" style="margin:0;font-size:13.5px;color:var(--muted)"></p>
+        <div id="modalPrice" style="margin-top:6px;font-weight:800;font-size:18px;color:var(--primary)"></div>
+      </div>
+      <a id="modalWa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">📲 Pedir por WhatsApp</a>
+    </div>
+  </div>
+</div>
 
-    document.getElementById("btnTiktok").href = TIKTOK_URL;
-    document.getElementById("linkTiktokCard").href = TIKTOK_URL;
-    document.getElementById("btnMapsHeader").href = MAPS_URL;
-    document.getElementById("linkMapsCard").href = MAPS_URL;
-    document.getElementById("linkMapsFooter").href = MAPS_URL;
-    document.getElementById("btnWaGeneral").href =
-      `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent("Hola Multiservicios RAPB, me gustaría hacer una consulta sobre sus servicios o productos.")}`;
+<footer>
+  <div>Multiservicios RAPB · Nicaragua</div>
+  <div style="margin-top:6px;">
+    <a href="https://wa.me/50589475333" target="_blank" rel="noopener noreferrer">WhatsApp: 505 8947-5333</a> · 
+    <a href="https://www.tiktok.com/@multiservicios.rapb?_r=1&_t=ZS-9CcJBb0OjhA" target="_blank" rel="noopener noreferrer">TikTok: @multiservicios.rapb</a> · 
+    <a href="https://maps.app.goo.gl/5djfsRYHnT1s2RZk6" target="_blank" rel="noopener noreferrer">Ubicación Maps</a>
+  </div>
+</footer>
 
-    let inventario = [];
-    let categoriaActiva = "Todas";
+<script>
+  const SHEET_ID = "1X6RugWJXGzowv_zUu8cZR_y-0Ind7YSt7RlDxVZvPOM";
+  const WHATSAPP_NUM = "50589475333";
+  const APPSHEET_APP_NAME = "InventarioMultiserviciosRAPB-47284311";
 
-    // Convierte enlaces compartidos de Google Drive en imágenes visibles directamente
-    function normalizarFoto(url, ancho = 800) {
-      if (!url) return "";
-      const limpio = url.trim();
-      const matchDrive = limpio.match(/\/d\/([a-zA-Z0-9_-]+)/) || limpio.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (matchDrive && matchDrive[1]) {
-        return `https://lh3.googleusercontent.com/d/${matchDrive[1]}=w${ancho}`;
+  let allProducts = [];
+  let selectedCat = "Todos";
+
+  function formatImageUrl(rawUrl, sheetName = "Hoja 1") {
+    if (!rawUrl) return "";
+    const url = String(rawUrl).trim();
+    if (!url) return "";
+
+    // Convierte enlaces de Google Drive si los hay
+    const driveMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
+    if (driveMatch && driveMatch[1]) {
+      return `https://lh3.googleusercontent.com/d/${driveMatch[1]}=w800`;
+    }
+
+    // Si ya es una URL externa completa
+    if (url.startsWith("http")) return url;
+
+    // Convierte ruta relativa de AppSheet (ej. Hoja 1_Images/2.Foto.192437.jpg)
+    const encodedTable = encodeURIComponent(sheetName);
+    const encodedFile = encodeURIComponent(url);
+    return `https://www.appsheet.com/template/gettablefileurl?appName=${APPSHEET_APP_NAME}&tableName=${encodedTable}&fileName=${encodedFile}`;
+  }
+
+  function normalizeCategory(cat) {
+    const clean = String(cat || "General").trim();
+    if (!clean) return "General";
+    return clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase();
+  }
+
+  function formatPrice(val) {
+    if (val === null || val === undefined || val === "") return "Consultar";
+    const num = parseFloat(String(val).replace(/[^0-9.-]/g, ""));
+    if (isNaN(num)) return "Consultar";
+    return "C$ " + num.toLocaleString("es-NI", { minimumFractionDigits: num % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
+  }
+
+  function openModal(item) {
+    if (!item.fotoUrl) return;
+    document.getElementById("modalImg").src = item.fotoUrl;
+    document.getElementById("modalTitle").textContent = item.producto;
+    document.getElementById("modalDesc").textContent = item.descripcion || `Código: ${item.codigo}`;
+    document.getElementById("modalPrice").textContent = item.precioTexto;
+    const msg = encodeURIComponent(`Hola Multiservicios RAPB, me interesa este artículo:\n• Producto: ${item.producto}\n• Código: ${item.codigo}\n• Precio: ${item.precioTexto}`);
+    document.getElementById("modalWa").href = `https://wa.me/${WHATSAPP_NUM}?text=${msg}`;
+    document.getElementById("photoModal").classList.add("open");
+  }
+
+  function closeModal() {
+    document.getElementById("photoModal").classList.remove("open");
+    document.getElementById("modalImg").src = "";
+  }
+
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+  function renderCategories() {
+    const bar = document.getElementById("categoryBar");
+    const cats = ["Todos", ...new Set(allProducts.map(p => p.categoria))];
+    bar.innerHTML = "";
+    cats.forEach(cat => {
+      const btn = document.createElement("button");
+      btn.className = "cat-btn" + (cat === selectedCat ? " active" : "");
+      btn.textContent = cat;
+      btn.onclick = () => {
+        selectedCat = cat;
+        renderCategories();
+        renderProducts();
+      };
+      bar.appendChild(btn);
+    });
+  }
+
+  function renderProducts() {
+    const grid = document.getElementById("catalogGrid");
+    const status = document.getElementById("statusMsg");
+    const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+    const filtered = allProducts.filter(p => {
+      const matchCat = selectedCat === "Todos" || p.categoria === selectedCat;
+      const matchText = !query ||
+        p.producto.toLowerCase().includes(query) ||
+        p.descripcion.toLowerCase().includes(query) ||
+        p.codigo.toLowerCase().includes(query);
+      return matchCat && matchText;
+    });
+
+    grid.innerHTML = "";
+    if (filtered.length === 0) {
+      status.style.display = "block";
+      status.textContent = "No se encontraron artículos con ese criterio.";
+      return;
+    }
+    status.style.display = "none";
+
+    filtered.forEach(item => {
+      const isOut = item.estado.toLowerCase().includes("agotado");
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const waText = encodeURIComponent(`Hola Multiservicios RAPB, me interesa:\n• ${item.producto} (${item.precioTexto})\n• Código: ${item.codigo}`);
+      const waHref = `https://wa.me/${WHATSAPP_NUM}?text=${waText}`;
+
+      card.innerHTML = `
+        <div class="img-wrap" ${item.fotoUrl ? 'title="Clic para ampliar"' : ''}>
+          <span class="badge ${isOut ? 'badge-out' : 'badge-ok'}">${item.estado || 'Disponible'}</span>
+          ${item.fotoUrl
+            ? `<img src="${item.fotoUrl}" alt="${item.producto}" loading="lazy" onerror="this.outerHTML='<div class=\'no-img\'>🛠️</div>'"><span class="zoom-hint">🔍 Ampliar</span>`
+            : `<div class="no-img">🛠️</div>`}
+        </div>
+        <div class="card-body">
+          <div class="cat-tag">${item.categoria}</div>
+          <h3 class="card-title">${item.producto}</h3>
+          <p class="card-desc">${item.descripcion || 'Consultá detalles y disponibilidad directa.'}</p>
+          <div class="card-footer">
+            <span class="price">${item.precioTexto}</span>
+            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn-order ${isOut ? 'disabled' : ''}">
+              ${isOut ? 'Agotado' : '📲 Pedir'}
+            </a>
+          </div>
+        </div>
+      `;
+
+      if (item.fotoUrl) {
+        card.querySelector(".img-wrap").onclick = () => openModal(item);
       }
-      return limpio;
-    }
+      grid.appendChild(card);
+    });
+  }
 
-    // Normaliza texto de categoría (ej. "oficina" y "Oficina" -> "Oficina")
-    function normalizarCategoria(cat) {
-      if (!cat) return "General";
-      const limpio = cat.trim();
-      if (!limpio) return "General";
-      return limpio.charAt(0).toUpperCase() + limpio.slice(1).toLowerCase();
-    }
+  async function loadInventory() {
+    const status = document.getElementById("statusMsg");
+    try {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json`;
+      const res = await fetch(url);
+      const text = await res.text();
+      const jsonStr = text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1);
+      const data = JSON.parse(jsonStr);
 
-    // Formatea el precio en Córdobas (C$)
-    function formatearCordobas(celda) {
-      if (!celda) return "Consultar";
-      const bruto = (celda.v !== null && celda.v !== undefined) ? celda.v : (celda.f || "");
-      const num = typeof bruto === "number" ? bruto : parseFloat(String(bruto).replace(/[^0-9.]/g, ""));
-      if (isNaN(num)) return "Consultar";
-      return "C$ " + num.toLocaleString("es-NI", { minimumFractionDigits: num % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
-    }
-
-    // Control de la ventana modal de foto ampliada
-    const modal = document.getElementById("modalFoto");
-    function abrirModalFoto(item, linkWa, esAgotado) {
-      if (!item.fotoGrande) return;
-      document.getElementById("modalTitulo").textContent = item.producto;
-      document.getElementById("modalImg").src = item.fotoGrande;
-      document.getElementById("modalDesc").textContent = item.descripcion || "Artículo disponible en Multiservicios RAPB.";
-      document.getElementById("modalPrecio").textContent = item.precioTexto;
-
-      const btnPedir = document.getElementById("modalBtnPedir");
-      btnPedir.href = linkWa;
-      if (esAgotado) {
-        btnPedir.classList.add("disabled");
-        btnPedir.textContent = "Agotado";
-      } else {
-        btnPedir.classList.remove("disabled");
-        btnPedir.textContent = "📲 Pedir por WhatsApp";
-      }
-      modal.classList.add("open");
-    }
-
-    function cerrarModalFoto() {
-      modal.classList.remove("open");
-      document.getElementById("modalImg").src = "";
-    }
-
-    document.getElementById("btnCerrarModal").onclick = cerrarModalFoto;
-    modal.onclick = (e) => { if (e.target === modal) cerrarModalFoto(); };
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarModalFoto(); });
-
-    // Descarga los datos en vivo desde Google Sheets
-    async function cargarInventario() {
-      const contenedor = document.getElementById("contenedorProductos");
-      contenedor.innerHTML = `<div class="status-msg">⏳ Actualizando catálogo desde Google Sheets...</div>`;
-
-      const endpoint = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${SHEET_GID}&t=${Date.now()}`;
-
-      try {
-        const resp = await fetch(endpoint);
-        const texto = await resp.text();
-        const jsonStr = texto.substring(texto.indexOf("{"), texto.lastIndexOf("}") + 1);
-        const data = JSON.parse(jsonStr);
-
-        const filas = data.table.rows || [];
-        inventario = filas
-          .map(r => {
-            const c = r.c || [];
-            const valCodigo = c[0] ? (c[0].f ? String(c[0].f).trim() : (c[0].v !== null && c[0].v !== undefined ? String(c[0].v).trim() : "")) : "";
-            const valTexto = (idx) => (c[idx] && c[idx].v !== null && c[idx].v !== undefined) ? String(c[idx].v).trim() : "";
-            const urlCruda = valTexto(6);
-
-            return {
-              codigo: valCodigo,
-              producto: valTexto(1),
-              categoria: normalizarCategoria(valTexto(2)),
-              descripcion: valTexto(3),
-              precioTexto: formatearCordobas(c[4]),
-              estado: valTexto(5) || "Disponible",
-              foto: normalizarFoto(urlCruda, 700),
-              fotoGrande: normalizarFoto(urlCruda, 1600)
-            };
-          })
-          .filter(item => item.producto && item.producto.toLowerCase() !== "producto");
-
-        generarCategorias();
-        renderizarProductos();
-      } catch (err) {
-        console.error("Error leyendo Google Sheets:", err);
-        contenedor.innerHTML = `
-          <div class="status-msg">
-            ⚠️ No se pudo cargar el inventario en este momento.<br>
-            <small>Verificá que la hoja de Google Sheets esté compartida como "Cualquier persona con el enlace (Lector)".</small>
-          </div>`;
-      }
-    }
-
-    function generarCategorias() {
-      const box = document.getElementById("contenedorCategorias");
-      const unicas = ["Todas", ...new Set(inventario.map(i => i.categoria).filter(Boolean))];
-      if (!unicas.includes(categoriaActiva)) categoriaActiva = "Todas";
-      box.innerHTML = "";
-
-      unicas.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "chip" + (cat === categoriaActiva ? " active" : "");
-        btn.textContent = cat;
-        btn.onclick = () => {
-          categoriaActiva = cat;
-          document.querySelectorAll(".chip").forEach(el => el.classList.remove("active"));
-          btn.classList.add("active");
-          renderizarProductos();
+      const rows = data.table.rows || [];
+      allProducts = rows.map(r => {
+        const c = r.c || [];
+        const getVal = idx => (c[idx] && c[idx].v !== null && c[idx].v !== undefined) ? String(c[idx].v).trim() : "";
+        const rawPrecio = (c[4] && c[4].v !== null) ? c[4].v : "";
+        return {
+          codigo: getVal(0),
+          producto: getVal(1),
+          categoria: normalizeCategory(getVal(2)),
+          descripcion: getVal(3),
+          precioTexto: formatPrice(rawPrecio),
+          estado: getVal(5) || "Disponible",
+          fotoUrl: formatImageUrl(getVal(6), "Hoja 1")
         };
-        box.appendChild(btn);
-      });
+      }).filter(item => item.producto !== "");
+
+      renderCategories();
+      renderProducts();
+    } catch (err) {
+      status.textContent = "No se pudo cargar el inventario en este momento. Verificá tu conexión.";
+      console.error(err);
     }
+  }
 
-    function renderizarProductos() {
-      const contenedor = document.getElementById("contenedorProductos");
-      const termino = document.getElementById("inputBuscar").value.trim().toLowerCase();
+  document.getElementById("searchInput").addEventListener("input", renderProducts);
+  loadInventory();
+</script>
 
-      const filtrados = inventario.filter(item => {
-        const coincideCat = categoriaActiva === "Todas" || item.categoria === categoriaActiva;
-        const coincideTexto =
-          item.producto.toLowerCase().includes(termino) ||
-          item.descripcion.toLowerCase().includes(termino) ||
-          item.codigo.toLowerCase().includes(termino) ||
-          item.categoria.toLowerCase().includes(termino);
-        return coincideCat && coincideTexto;
-      });
-
-      if (!filtrados.length) {
-        contenedor.innerHTML = `<div class="status-msg">🔍 No encontramos artículos que coincidan con tu búsqueda.</div>`;
-        return;
-      }
-
-      const grid = document.createElement("div");
-      grid.className = "products-grid";
-
-      filtrados.forEach(item => {
-        const esAgotado = item.estado.toLowerCase().includes("agotado");
-        const mensajeWa = `Hola Multiservicios RAPB, me interesa este producto de su catálogo:\n• *${item.producto}* (${item.precioTexto})${item.codigo ? `\n• Código: ${item.codigo}` : ""}`;
-        const linkWa = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensajeWa)}`;
-
-        const card = document.createElement("article");
-        card.className = "product-card";
-        card.innerHTML = `
-          <div class="product-img-wrap ${item.foto ? "clickable" : ""}">
-            ${item.foto
-              ? `<img src="${item.foto}" alt="${item.producto}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><span class="placeholder-icon" style="display:none;">🛠️</span><span class="zoom-hint">🔍 Ampliar</span>`
-              : `<span class="placeholder-icon">🛠️</span>`
-            }
-            <span class="badge-estado ${esAgotado ? "estado-agotado" : "estado-disponible"}">
-              ${item.estado}
-            </span>
-            <span class="badge-cat">${item.categoria}</span>
-          </div>
-          <div class="product-body">
-            ${item.codigo ? `<div class="product-code">Cód: ${item.codigo}</div>` : ""}
-            <h3 class="product-title">${item.producto}</h3>
-            <p class="product-desc">${item.descripcion || "Artículo disponible en Multiservicios RAPB."}</p>
-            <div class="product-footer">
-              <div class="product-price">${item.precioTexto}</div>
-              <a href="${linkWa}" target="_blank" rel="noopener noreferrer" class="btn-order ${esAgotado ? "disabled" : ""}">
-                ${esAgotado ? "Agotado" : "📲 Pedir"}
-              </a>
-            </div>
-          </div>
-        `;
-
-        if (item.foto) {
-          const imgWrap = card.querySelector(".product-img-wrap");
-          imgWrap.onclick = () => abrirModalFoto(item, linkWa, esAgotado);
-        }
-
-        grid.appendChild(card);
-      });
-
-      contenedor.innerHTML = "";
-      contenedor.appendChild(grid);
-    }
-
-    document.getElementById("inputBuscar").addEventListener("input", renderizarProductos);
-    document.getElementById("btnRecargar").addEventListener("click", cargarInventario);
-
-    // Iniciar carga al abrir la página
-    cargarInventario();
-  </script>
 </body>
 </html>
