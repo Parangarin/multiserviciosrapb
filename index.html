@@ -276,18 +276,38 @@
       box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1);
     }
     .product-img-wrap {
-      height: 190px;
-      background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+      height: 200px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow: hidden;
     }
+    .product-img-wrap.clickable {
+      cursor: zoom-in;
+    }
     .product-img-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 8px;
+      transition: transform 0.2s ease;
+    }
+    .product-img-wrap.clickable:hover img {
+      transform: scale(1.04);
+    }
+    .zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      pointer-events: none;
     }
     .placeholder-icon {
       font-size: 48px;
@@ -390,6 +410,89 @@
       border: 1px dashed #cbd5e1;
     }
 
+    /* VENTANA MODAL / LIGHTBOX PARA VER FOTO EN GRANDE */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 15, 26, 0.88);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-box {
+      background: var(--white);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      animation: popIn 0.18s ease-out;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: var(--bg-dark);
+      color: var(--white);
+    }
+    .modal-top strong {
+      font-size: 16px;
+    }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.3); }
+    .modal-img-area {
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 70vh;
+    }
+    .modal-img-area img {
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+    }
+    .modal-bottom {
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+    }
+    .modal-info p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .modal-info .modal-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent-blue);
+    }
+
     footer {
       background: var(--bg-dark);
       color: #94a3b8;
@@ -480,6 +583,28 @@
     </section>
   </main>
 
+  <!-- VENTANA EMERGENTE PARA VER FOTO EN GRANDE -->
+  <div id="modalFoto" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <strong id="modalTitulo">Detalle del artículo</strong>
+        <button type="button" id="btnCerrarModal" class="modal-close" title="Cerrar">✕</button>
+      </div>
+      <div class="modal-img-area">
+        <img id="modalImg" src="" alt="Vista ampliada">
+      </div>
+      <div class="modal-bottom">
+        <div class="modal-info">
+          <p id="modalDesc"></p>
+          <div class="modal-price" id="modalPrecio"></div>
+        </div>
+        <a id="modalBtnPedir" href="#" target="_blank" rel="noopener noreferrer" class="btn-order">
+          📲 Pedir por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
   <footer>
     <strong>Multiservicios RAPB</strong> · Managua, Nicaragua · <a id="linkMapsFooter" href="#" target="_blank" rel="noopener noreferrer">📍 Ver en Google Maps</a><br>
     Precios expresados en Córdobas (C$) · Consultá disponibilidad y entregas por WhatsApp.
@@ -507,12 +632,12 @@
     let categoriaActiva = "Todas";
 
     // Convierte enlaces compartidos de Google Drive en imágenes visibles directamente
-    function normalizarFoto(url) {
+    function normalizarFoto(url, ancho = 800) {
       if (!url) return "";
       const limpio = url.trim();
       const matchDrive = limpio.match(/\/d\/([a-zA-Z0-9_-]+)/) || limpio.match(/[?&]id=([a-zA-Z0-9_-]+)/);
       if (matchDrive && matchDrive[1]) {
-        return `https://lh3.googleusercontent.com/d/${matchDrive[1]}=w800`;
+        return `https://lh3.googleusercontent.com/d/${matchDrive[1]}=w${ancho}`;
       }
       return limpio;
     }
@@ -525,7 +650,7 @@
       return limpio.charAt(0).toUpperCase() + limpio.slice(1).toLowerCase();
     }
 
-    // Formatea el precio en Córdobas (C$) leyendo tanto valor numérico como texto formateado
+    // Formatea el precio en Córdobas (C$)
     function formatearCordobas(celda) {
       if (!celda) return "Consultar";
       const bruto = (celda.v !== null && celda.v !== undefined) ? celda.v : (celda.f || "");
@@ -533,6 +658,36 @@
       if (isNaN(num)) return "Consultar";
       return "C$ " + num.toLocaleString("es-NI", { minimumFractionDigits: num % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
     }
+
+    // Control de la ventana modal de foto ampliada
+    const modal = document.getElementById("modalFoto");
+    function abrirModalFoto(item, linkWa, esAgotado) {
+      if (!item.fotoGrande) return;
+      document.getElementById("modalTitulo").textContent = item.producto;
+      document.getElementById("modalImg").src = item.fotoGrande;
+      document.getElementById("modalDesc").textContent = item.descripcion || "Artículo disponible en Multiservicios RAPB.";
+      document.getElementById("modalPrecio").textContent = item.precioTexto;
+
+      const btnPedir = document.getElementById("modalBtnPedir");
+      btnPedir.href = linkWa;
+      if (esAgotado) {
+        btnPedir.classList.add("disabled");
+        btnPedir.textContent = "Agotado";
+      } else {
+        btnPedir.classList.remove("disabled");
+        btnPedir.textContent = "📲 Pedir por WhatsApp";
+      }
+      modal.classList.add("open");
+    }
+
+    function cerrarModalFoto() {
+      modal.classList.remove("open");
+      document.getElementById("modalImg").src = "";
+    }
+
+    document.getElementById("btnCerrarModal").onclick = cerrarModalFoto;
+    modal.onclick = (e) => { if (e.target === modal) cerrarModalFoto(); };
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarModalFoto(); });
 
     // Descarga los datos en vivo desde Google Sheets
     async function cargarInventario() {
@@ -551,9 +706,9 @@
         inventario = filas
           .map(r => {
             const c = r.c || [];
-            // Usa texto formateado (.f) para códigos largos para evitar notación científica
             const valCodigo = c[0] ? (c[0].f ? String(c[0].f).trim() : (c[0].v !== null && c[0].v !== undefined ? String(c[0].v).trim() : "")) : "";
             const valTexto = (idx) => (c[idx] && c[idx].v !== null && c[idx].v !== undefined) ? String(c[idx].v).trim() : "";
+            const urlCruda = valTexto(6);
 
             return {
               codigo: valCodigo,
@@ -562,7 +717,8 @@
               descripcion: valTexto(3),
               precioTexto: formatearCordobas(c[4]),
               estado: valTexto(5) || "Disponible",
-              foto: normalizarFoto(valTexto(6))
+              foto: normalizarFoto(urlCruda, 700),
+              fotoGrande: normalizarFoto(urlCruda, 1600)
             };
           })
           .filter(item => item.producto && item.producto.toLowerCase() !== "producto");
@@ -630,9 +786,9 @@
         const card = document.createElement("article");
         card.className = "product-card";
         card.innerHTML = `
-          <div class="product-img-wrap">
+          <div class="product-img-wrap ${item.foto ? "clickable" : ""}">
             ${item.foto
-              ? `<img src="${item.foto}" alt="${item.producto}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><span class="placeholder-icon" style="display:none;">🛠️</span>`
+              ? `<img src="${item.foto}" alt="${item.producto}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><span class="placeholder-icon" style="display:none;">🛠️</span><span class="zoom-hint">🔍 Ampliar</span>`
               : `<span class="placeholder-icon">🛠️</span>`
             }
             <span class="badge-estado ${esAgotado ? "estado-agotado" : "estado-disponible"}">
@@ -652,6 +808,12 @@
             </div>
           </div>
         `;
+
+        if (item.foto) {
+          const imgWrap = card.querySelector(".product-img-wrap");
+          imgWrap.onclick = () => abrirModalFoto(item, linkWa, esAgotado);
+        }
+
         grid.appendChild(card);
       });
 
