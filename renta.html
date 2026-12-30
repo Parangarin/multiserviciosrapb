@@ -645,19 +645,13 @@
       depNote.textContent = "Se reembolsa al 100% al devolver el equipo sin daños ni piezas faltantes (presentando cédula vigente).";
     }
 
-    const accTextWa = (accCheck.checked && eq.acc) ? "
-• Accesorio: " + eq.acc.nombre + " (" + fmtC(accTotal) + ")" : "";
+    const accTextWa = (accCheck.checked && eq.acc) ? "\n• Accesorio: " + eq.acc.nombre + " (" + fmtC(accTotal) + ")" : "";
     const waMsg = encodeURIComponent(
-      "Hola Multiservicios RAPB, me gustaría consultar disponibilidad para alquilar:
-" +
-      "• Equipo: " + eq.nombre + "
-" +
-      "• Plazo: " + (days === 1 ? "1 día" : days + " días") + " (" + tier.label + ")" + accTextWa + "
-" +
-      "• Subtotal alquiler: " + fmtC(totalRent) + "
-" +
-      "• Depósito reembolsable: " + fmtC(deposit) + "
-" +
+      "Hola Multiservicios RAPB, me gustaría consultar disponibilidad para alquilar:\n" +
+      "• Equipo: " + eq.nombre + "\n" +
+      "• Plazo: " + (days === 1 ? "1 día" : days + " días") + " (" + tier.label + ")" + accTextWa + "\n" +
+      "• Subtotal alquiler: " + fmtC(totalRent) + "\n" +
+      "• Depósito reembolsable: " + fmtC(deposit) + "\n" +
       "• Total al retirar: " + fmtC(grandTotal)
     );
     document.getElementById("waQuoteBtn").href = "https://wa.me/" + WHATSAPP_NUM + "?text=" + waMsg;
