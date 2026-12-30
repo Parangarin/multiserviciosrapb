@@ -366,7 +366,24 @@
 
         <div class="form-group">
           <label for="toolSelect">Seleccioná la herramienta o equipo</label>
-          <select id="toolSelect"></select>
+          <select id="toolSelect">
+            <option value="0" selected>Esmeriladora 4 1/2" (C$ 125.00 / día)</option>
+            <option value="1">Sierra Circular 7 1/2" (C$ 179.95 / día)</option>
+            <option value="2">Cepillo Eléctrico (C$ 150.00 / día)</option>
+            <option value="3">Sierra Caladora (C$ 100.00 / día)</option>
+            <option value="4">Motosierra (C$ 500.00 / día)</option>
+            <option value="5">Router Mediano (C$ 333.45 / día)</option>
+            <option value="6">Mototool (C$ 125.00 / día)</option>
+            <option value="7">Pistola de Calor (C$ 185.00 / día)</option>
+            <option value="8">Esmeriladora 9" (C$ 175.00 / día)</option>
+            <option value="9">Taladro Eléctrico (C$ 125.00 / día)</option>
+            <option value="10">Taladro Inalámbrico (C$ 200.00 / día)</option>
+            <option value="11">Atornillador Eléctrico (C$ 200.00 / día)</option>
+            <option value="12">Pistola de Impacto (C$ 275.00 / día)</option>
+            <option value="13">Nivel Láser (C$ 100.00 / día)</option>
+            <option value="14">Trípode (C$ 50.00 / día)</option>
+            <option value="15">Escalera de 8 pies (C$ 300.00 / día)</option>
+          </select>
         </div>
 
         <div class="form-group">
@@ -379,7 +396,7 @@
             <button type="button" class="day-chip" data-days="15">15 días (-25%)</button>
             <button type="button" class="day-chip" data-days="30">30 días (-35%)</button>
           </div>
-          <div id="tierBadge" class="tier-badge base">Tarifa estándar por día</div>
+          <div id="tierBadge" class="tier-badge base">Tarifa estándar por día (1 a 6 días)</div>
         </div>
 
         <div id="accBox" class="acc-box">
@@ -413,7 +430,7 @@
 
         <div class="summary-row">
           <span>Equipo seleccionado</span>
-          <span class="val" id="sumTool">-</span>
+          <span class="val" id="sumTool">Esmeriladora 4 1/2"</span>
         </div>
         <div class="summary-row">
           <span>Duración</span>
@@ -421,7 +438,7 @@
         </div>
         <div class="summary-row">
           <span>Tarifa diaria aplicada</span>
-          <span class="val" id="sumDailyRate">C$ 0.00</span>
+          <span class="val" id="sumDailyRate">C$ 125.00</span>
         </div>
         <div class="summary-row" id="sumAccRow" style="display:none;">
           <span id="sumAccLabel">Accesorio</span>
@@ -433,30 +450,30 @@
         </div>
         <div class="summary-row">
           <span><strong>Subtotal alquiler</strong></span>
-          <span class="val" id="sumRentTotal">C$ 0.00</span>
+          <span class="val" id="sumRentTotal">C$ 125.00</span>
         </div>
 
         <div class="deposit-box">
           <div class="deposit-top">
             <span>🛡️ Depósito reembolsable</span>
-            <span id="sumDeposit">C$ 0.00</span>
+            <span id="sumDeposit">C$ 2,625.00</span>
           </div>
           <p class="deposit-note" id="depositRuleNote">
-            Se reembolsa al 100% al devolver el equipo sin daños ni piezas faltantes.
+            Se reembolsa al 100% al devolver el equipo sin daños ni piezas faltantes (presentando cédula vigente).
           </p>
         </div>
 
         <div class="total-retiro">
           <div class="total-retiro-top">
             <span>Total a entregar al retirar</span>
-            <span id="sumGrandTotal">C$ 0.00</span>
+            <span id="sumGrandTotal">C$ 2,750.00</span>
           </div>
           <div class="total-retiro-sub" id="grandTotalNote">
             Incluye alquiler + depósito reembolsable.
           </div>
         </div>
 
-        <a id="waQuoteBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa" style="width:100%;">
+        <a id="waQuoteBtn" href="https://wa.me/50589475333" target="_blank" rel="noopener noreferrer" class="btn btn-wa" style="width:100%;">
           📲 Reservar esta cotización por WhatsApp
         </a>
       </div>
@@ -498,7 +515,6 @@
 <script>
   const WHATSAPP_NUM = "50589475333";
 
-  // Catálogo de herramientas (el valor _v corresponde al respaldo interno del equipo y nunca se muestra al cliente)
   const EQUIPOS = [
     { id: "esmeril-4", nombre: "Esmeriladora 4 1/2"", _v: 2500, dia: 125.00, sem: 106.25, qui: 93.75, mes: 81.25, acc: null },
     { id: "sierra-7", nombre: "Sierra Circular 7 1/2"", _v: 3599.01, dia: 179.95, sem: 152.96, qui: 134.96, mes: 116.97, acc: { nombre: "Disco para Madera", dia: 100.00, sem: 85.00, qui: 75.00, mes: 65.00 } },
@@ -527,16 +543,6 @@
     return "C$ " + num.toLocaleString("es-NI", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
-  function populateTools() {
-    toolSelect.innerHTML = "";
-    EQUIPOS.forEach((eq, idx) => {
-      const opt = document.createElement("option");
-      opt.value = idx;
-      opt.textContent = `${eq.nombre} (${fmtC(eq.dia)} / día)`;
-      toolSelect.appendChild(opt);
-    });
-  }
-
   function getTierInfo(days) {
     if (days >= 30) {
       return { key: "mes", pctDesc: 35, label: "Tarifa Mensual aplicada (35% de ahorro)", factorGarantia: 0.70, isDiscount: true };
@@ -551,7 +557,8 @@
   }
 
   function calculate() {
-    const eq = EQUIPOS[parseInt(toolSelect.value, 10)] || EQUIPOS[0];
+    const idx = parseInt(toolSelect.value, 10);
+    const eq = EQUIPOS[isNaN(idx) ? 0 : idx] || EQUIPOS[0];
     let days = parseInt(daysInput.value, 10);
     if (isNaN(days) || days < 1) days = 1;
     if (days > 90) { days = 90; daysInput.value = 90; }
@@ -565,14 +572,13 @@
     tierBadge.textContent = tier.label;
     tierBadge.className = "tier-badge" + (tier.isDiscount ? "" : " base");
 
-    // Accesorio compatible
     let accTotal = 0;
     let accBaseTotal = 0;
     if (eq.acc) {
       accBox.classList.add("visible");
       const accRate = eq.acc[tier.key];
-      document.getElementById("accName").textContent = `Agregar ${eq.acc.nombre}`;
-      document.getElementById("accPriceText").textContent = `${fmtC(accRate)} / día según plazo elegido`;
+      document.getElementById("accName").textContent = "Agregar " + eq.acc.nombre;
+      document.getElementById("accPriceText").textContent = fmtC(accRate) + " / día según plazo elegido";
       if (accCheck.checked) {
         accTotal = accRate * days;
         accBaseTotal = eq.acc.dia * days;
@@ -588,11 +594,6 @@
     const totalRent = toolRentTotal + accTotal;
     const savings = Math.max(0, baseRentTotal - totalRent);
 
-    // Cálculo progresivo de garantía para que a mayor plazo baje realmente el desembolso inicial:
-    // 1-6 días: Respaldo 110% (incluye alquiler) -> Depósito = (Costo * 1.10) - Alquiler
-    // 7-14 días: Respaldo 100% + alquiler -> Depósito = Costo * 1.00
-    // 15-29 días: Respaldo 80% + alquiler -> Depósito = Costo * 0.80
-    // 30+ días: Respaldo 70% + alquiler -> Depósito = Costo * 0.70
     let deposit = 0;
     if (days < 7) {
       deposit = Math.max(eq._v * 0.25, (eq._v * 1.10) - totalRent);
@@ -603,7 +604,7 @@
     const grandTotal = totalRent + deposit;
 
     document.getElementById("sumTool").textContent = eq.nombre;
-    document.getElementById("sumDays").textContent = days === 1 ? "1 día" : `${days} días`;
+    document.getElementById("sumDays").textContent = days === 1 ? "1 día" : days + " días";
     document.getElementById("sumDailyRate").textContent = fmtC(dailyRate);
 
     const sumAccRow = document.getElementById("sumAccRow");
@@ -634,22 +635,16 @@
       depNote.textContent = "Se reembolsa al 100% al devolver el equipo sin daños ni piezas faltantes (presentando cédula vigente).";
     }
 
-    const accTextWa = (accCheck.checked && eq.acc) ? `
-• Accesorio: ${eq.acc.nombre} (${fmtC(accTotal)})` : "";
+    const accTextWa = (accCheck.checked && eq.acc) ? "\n• Accesorio: " + eq.acc.nombre + " (" + fmtC(accTotal) + ")" : "";
     const waMsg = encodeURIComponent(
-      `Hola Multiservicios RAPB, me gustaría consultar disponibilidad para alquilar:
-` +
-      `• Equipo: ${eq.nombre}
-` +
-      `• Plazo: ${days === 1 ? "1 día" : days + " días"} (${tier.label})${accTextWa}
-` +
-      `• Subtotal alquiler: ${fmtC(totalRent)}
-` +
-      `• Depósito reembolsable: ${fmtC(deposit)}
-` +
-      `• Total al retirar: ${fmtC(grandTotal)}`
+      "Hola Multiservicios RAPB, me gustaría consultar disponibilidad para alquilar:\n" +
+      "• Equipo: " + eq.nombre + "\n" +
+      "• Plazo: " + (days === 1 ? "1 día" : days + " días") + " (" + tier.label + ")" + accTextWa + "\n" +
+      "• Subtotal alquiler: " + fmtC(totalRent) + "\n" +
+      "• Depósito reembolsable: " + fmtC(deposit) + "\n" +
+      "• Total al retirar: " + fmtC(grandTotal)
     );
-    document.getElementById("waQuoteBtn").href = `https://wa.me/${WHATSAPP_NUM}?text=${waMsg}`;
+    document.getElementById("waQuoteBtn").href = "https://wa.me/" + WHATSAPP_NUM + "?text=" + waMsg;
   }
 
   toolSelect.addEventListener("change", () => {
@@ -666,7 +661,6 @@
     });
   });
 
-  populateTools();
   calculate();
 </script>
 
