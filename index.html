@@ -54,9 +54,9 @@
     }
     header p {
       margin: 0 auto 24px auto;
-      max-width: 580px;
+      max-width: 620px;
       color: #e2e8f0;
-      font-size: 16px;
+      font-size: 15.5px;
     }
     .header-actions {
       display: flex;
@@ -79,7 +79,7 @@
     }
     .btn:hover { transform: translateY(-1px); opacity: 0.95; }
     .btn-wa { background-color: var(--whatsapp); color: #0f172a; }
-    .btn-maps { background-color: var(--blue-btn); color: #ffffff; }
+    .btn-rent { background-color: var(--accent); color: #0f172a; }
     .btn-tiktok { background-color: #090d16; color: #ffffff; border: 1px solid #334155; }
 
     main {
@@ -92,7 +92,7 @@
       border-radius: 16px;
       padding: 22px 24px;
       margin-top: -26px;
-      margin-bottom: 26px;
+      margin-bottom: 22px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
       border: 1px solid #e2e8f0;
     }
@@ -118,7 +118,7 @@
     }
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
     }
     .service-card {
@@ -130,8 +130,13 @@
       display: flex;
       flex-direction: column;
     }
-    .service-card.tiktok-card {
-      border-left-color: var(--primary);
+    .service-card.obd-card {
+      border-left-color: #0ea5e9;
+    }
+    .service-card.rent-card {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      border-left-color: #16a34a;
     }
     .service-card.maps-card {
       background: #fffbeb;
@@ -152,6 +157,16 @@
       flex: 1;
     }
     .service-card p:last-child { margin-bottom: 0; }
+    .obd-note {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
     .service-link {
       font-size: 13px;
       font-weight: 700;
@@ -160,8 +175,36 @@
       display: inline-block;
       margin-top: auto;
     }
+    .rent-card .service-link { color: #15803d; }
     .maps-card .service-link { color: #b45309; }
     .service-link:hover { text-decoration: underline; }
+
+    .maleta-banner {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--secondary);
+      border-radius: 12px;
+      padding: 13px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      font-size: 13.5px;
+    }
+    .maleta-banner strong { color: var(--primary); }
+    .maleta-banner a {
+      background: var(--primary);
+      color: var(--accent);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .maleta-banner a:hover { opacity: 0.92; }
 
     .controls {
       display: flex;
@@ -328,7 +371,6 @@
       color: var(--muted);
       font-size: 16px;
     }
-    /* Modal de galería ampliada */
     .modal {
       display: none;
       position: fixed;
@@ -454,6 +496,32 @@
       font-size: 13.5px;
     }
     footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .poket-notice {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+    }
+    .card-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #090d16;
+      border: 1px solid #334155;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11.5px;
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
@@ -461,16 +529,16 @@
 <header>
   <div class="top-pill">⚡ TALLER TÉCNICO Y TIENDA</div>
   <h1>Multiservicios RAPB</h1>
-  <p>Soluciones técnicas, reparaciones electrónicas y productos disponibles para tu hogar y negocio.</p>
+  <p>Reparación de equipos eléctricos y electrónicos en los ramos de taller, residencial, médico y telecomunicaciones, además de venta y renta de equipos de trabajo y accesorios.</p>
   <div class="header-actions">
     <a href="https://wa.me/50589475333?text=Hola%20Multiservicios%20RAPB,%20me%20gustar%C3%ADa%20consultar%20por%20un%20servicio%20o%20art%C3%ADculo." target="_blank" rel="noopener noreferrer" class="btn btn-wa">
       📲 Consultar por WhatsApp
     </a>
-    <a href="https://maps.app.goo.gl/5djfsRYHnT1s2RZk6" target="_blank" rel="noopener noreferrer" class="btn btn-maps">
-      📍 Ubicación del Taller
+    <a href="renta.html" class="btn btn-rent">
+      🛠️ Cotizar Renta de Equipo
     </a>
     <a href="https://www.tiktok.com/@multiservicios.rapb?_r=1&_t=ZS-9CcJBb0OjhA" target="_blank" rel="noopener noreferrer" class="btn btn-tiktok">
-      🎵 Reparaciones en TikTok
+      🎵 Trabajos en TikTok
     </a>
   </div>
 </header>
@@ -483,25 +551,31 @@
     </div>
     <div class="services-grid">
       <div class="service-card">
-        <h3>📍 Reparación Electrónica</h3>
-        <p>Diagnóstico y reparación de tarjetas electrónicas, fuentes de poder, equipos de audio y dispositivos del hogar.</p>
+        <h3>⚡ Reparación y Mantenimiento</h3>
+        <p>Diagnóstico, reparación y mantenimiento preventivo de equipos eléctricos y electrónicos en los ramos de taller, residencial, médico y telecomunicaciones.</p>
       </div>
-      <div class="service-card">
-        <h3>🛠️ Mantenimiento Preventivo</h3>
-        <p>Limpieza interna, cambio de pasta térmica, lubricación y ajuste de componentes para prolongar la vida de tus equipos.</p>
+      <div class="service-card obd-card">
+        <h3>🚗 Escaneo Automotriz OBDII</h3>
+        <p>Lectura y borrado de códigos de falla mediante escáner computarizado para identificar alertas del vehículo.</p>
+        <span class="obd-note">ℹ️ Solo escaneo electrónico (no realizamos desarme de motor ni mecánica mayor).</span>
       </div>
-      <div class="service-card tiktok-card">
-        <h3>🎬 Trabajos en TikTok</h3>
-        <p>Mirá nuestras reparaciones reales paso a paso en nuestro perfil oficial antes de traer tu equipo.</p>
-        <a href="https://www.tiktok.com/@multiservicios.rapb?_r=1&_t=ZS-9CcJBb0OjhA" target="_blank" rel="noopener noreferrer" class="service-link">Ver videos en @multiservicios.rapb →</a>
+      <div class="service-card rent-card">
+        <h3>🛠️ Renta de Equipos</h3>
+        <p>Alquiler por día, semana o mes de herramientas eléctricas y accesorios con garantía reembolsable y cédula vigente.</p>
+        <a href="renta.html" class="service-link">Ir al cotizador de renta →</a>
       </div>
       <div class="service-card maps-card">
-        <h3>📍 Visitanos en el Taller</h3>
+        <h3>📍 Ubicación del Taller</h3>
         <p>Abrí la ruta directa en Google Maps para llegar sin perderte o coordiná tu entrega por WhatsApp.</p>
         <a href="https://maps.app.goo.gl/5djfsRYHnT1s2RZk6" target="_blank" rel="noopener noreferrer" class="service-link">Abrir ubicación en Google Maps →</a>
       </div>
     </div>
   </section>
+
+  <div class="maleta-banner">
+    <span>🧳 <strong>¿Piensas salir de vacaciones?</strong> Nuestro organizador te lleva de la mano para que no olvidés nada.</span>
+    <a href="https://parangarin.github.io/mimaleta/" target="_blank" rel="noopener noreferrer">Abrir Mi Maleta →</a>
+  </div>
 
   <div class="controls">
     <input type="search" id="searchInput" class="search-box" placeholder="🔍 Buscar producto por nombre, descripción o código...">
@@ -541,6 +615,23 @@
     <a href="https://wa.me/50589475333" target="_blank" rel="noopener noreferrer">WhatsApp: 505 8947-5333</a> · 
     <a href="https://www.tiktok.com/@multiservicios.rapb?_r=1&_t=ZS-9CcJBb0OjhA" target="_blank" rel="noopener noreferrer">TikTok: @multiservicios.rapb</a> · 
     <a href="https://maps.app.goo.gl/5djfsRYHnT1s2RZk6" target="_blank" rel="noopener noreferrer">Ubicación Maps</a>
+  </div>
+  <div class="poket-notice">
+    <span>💳 Aceptamos pagos con tarjeta de crédito y débito vía <strong>Pocket</strong>:</span>
+    <span class="card-pill">
+      <svg width="20" height="13" viewBox="0 0 24 16" fill="none" aria-hidden="true">
+        <rect width="24" height="16" rx="2" fill="#1A1F71"/>
+        <text x="12" y="11" fill="#FFFFFF" font-size="7" font-weight="bold" font-family="sans-serif" text-anchor="middle">VISA</text>
+      </svg>
+      Visa
+    </span>
+    <span class="card-pill">
+      <svg width="20" height="13" viewBox="0 0 24 16" fill="none" aria-hidden="true">
+        <circle cx="9" cy="8" r="6" fill="#EB001B"/>
+        <circle cx="15" cy="8" r="6" fill="#F79E1B" fill-opacity="0.9"/>
+      </svg>
+      Mastercard
+    </span>
   </div>
 </footer>
 
@@ -629,7 +720,9 @@
     document.getElementById("modalDesc").textContent = item.descripcion || `Código: ${item.codigo}`;
     document.getElementById("modalPrice").textContent = item.precioTexto;
     document.getElementById("modalStock").textContent = item.cantidad !== null ? `Disponibles: ${item.cantidad} unid.` : "";
-    const msg = encodeURIComponent(`Hola Multiservicios RAPB, me interesa este artículo:\n• Producto: ${item.producto}\n• Código: ${item.codigo}
+    const msg = encodeURIComponent(`Hola Multiservicios RAPB, me interesa este artículo:
+• Producto: ${item.producto}
+• Código: ${item.codigo}
 • Precio: ${item.precioTexto}`);
     document.getElementById("modalWa").href = `https://wa.me/${WHATSAPP_NUM}?text=${msg}`;
     document.getElementById("photoModal").classList.add("open");
@@ -711,7 +804,7 @@
           <span class="badge">${item.estado || 'Disponible'}</span>
           ${stockHtml}
           ${mainPhoto
-            ? `<img src="${mainPhoto}" alt="${item.producto}" loading="lazy" onerror="this.outerHTML='<div class=\'no-img\'>🛠️</div>'"><span class="zoom-hint">${photoBadgeText}</span>`
+            ? `<img src="${mainPhoto}" alt="${item.producto}" loading="lazy" onerror="this.outerHTML='<div class='no-img'>🛠️</div>'"><span class="zoom-hint">${photoBadgeText}</span>`
             : `<div class="no-img">🛠️</div>`}
         </div>
         <div class="card-body">
@@ -749,12 +842,10 @@
         const getVal = idx => (c[idx] && c[idx].v !== null && c[idx].v !== undefined) ? String(c[idx].v).trim() : "";
         const rawPrecio = (c[4] && c[4].v !== null) ? c[4].v : "";
 
-        // Lee las 5 posibles fotos en columnas G (6), H (7), I (8), J (9) y K (10)
         const fotos = [6, 7, 8, 9, 10]
           .map(idx => formatImageUrl(getVal(idx), "Hoja 1"))
           .filter(url => url !== "");
 
-        // Lee Cantidad en columna L (11)
         const rawCant = getVal(11);
         const parsedCant = rawCant !== "" && !isNaN(parseInt(rawCant, 10)) ? parseInt(rawCant, 10) : null;
 
