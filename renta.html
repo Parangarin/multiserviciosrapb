@@ -366,7 +366,7 @@
 
         <div class="form-group">
           <label for="toolSelect">Seleccioná la herramienta o equipo</label>
-          <select id="toolSelect">
+          <select id="toolSelect" onchange="onToolChange()">
             <option value="0" selected>Esmeriladora 4 1/2" (C$ 125.00 / día)</option>
             <option value="1">Sierra Circular 7 1/2" (C$ 179.95 / día)</option>
             <option value="2">Cepillo Eléctrico (C$ 150.00 / día)</option>
@@ -388,20 +388,20 @@
 
         <div class="form-group">
           <label for="daysInput">Cantidad de días de alquiler</label>
-          <input type="number" id="daysInput" min="1" max="90" value="1">
+          <input type="number" id="daysInput" min="1" max="90" value="1" oninput="calculate()" onchange="calculate()">
           <div class="quick-days">
-            <button type="button" class="day-chip active" data-days="1">1 día</button>
-            <button type="button" class="day-chip" data-days="3">3 días</button>
-            <button type="button" class="day-chip" data-days="7">7 días (-15%)</button>
-            <button type="button" class="day-chip" data-days="15">15 días (-25%)</button>
-            <button type="button" class="day-chip" data-days="30">30 días (-35%)</button>
+            <button type="button" class="day-chip active" data-days="1" onclick="setDays(1)">1 día</button>
+            <button type="button" class="day-chip" data-days="3" onclick="setDays(3)">3 días</button>
+            <button type="button" class="day-chip" data-days="7" onclick="setDays(7)">7 días (-15%)</button>
+            <button type="button" class="day-chip" data-days="15" onclick="setDays(15)">15 días (-25%)</button>
+            <button type="button" class="day-chip" data-days="30" onclick="setDays(30)">30 días (-35%)</button>
           </div>
           <div id="tierBadge" class="tier-badge base">Tarifa estándar por día (1 a 6 días)</div>
         </div>
 
         <div id="accBox" class="acc-box">
           <label class="acc-check">
-            <input type="checkbox" id="accCheck">
+            <input type="checkbox" id="accCheck" onchange="calculate()">
             <span>
               <strong id="accName">Incluir accesorio</strong><br>
               <span id="accPriceText" style="font-size:12.5px;color:#475569;"></span>
@@ -516,15 +516,15 @@
   const WHATSAPP_NUM = "50589475333";
 
   const EQUIPOS = [
-    { id: "esmeril-4", nombre: "Esmeriladora 4 1/2"", _v: 2500, dia: 125.00, sem: 106.25, qui: 93.75, mes: 81.25, acc: null },
-    { id: "sierra-7", nombre: "Sierra Circular 7 1/2"", _v: 3599.01, dia: 179.95, sem: 152.96, qui: 134.96, mes: 116.97, acc: { nombre: "Disco para Madera", dia: 100.00, sem: 85.00, qui: 75.00, mes: 65.00 } },
+    { id: "esmeril-4", nombre: 'Esmeriladora 4 1/2"', _v: 2500, dia: 125.00, sem: 106.25, qui: 93.75, mes: 81.25, acc: null },
+    { id: "sierra-7", nombre: 'Sierra Circular 7 1/2"', _v: 3599.01, dia: 179.95, sem: 152.96, qui: 134.96, mes: 116.97, acc: { nombre: "Disco para Madera", dia: 100.00, sem: 85.00, qui: 75.00, mes: 65.00 } },
     { id: "cepillo", nombre: "Cepillo Eléctrico", _v: 3000, dia: 150.00, sem: 127.50, qui: 112.50, mes: 97.50, acc: null },
     { id: "caladora", nombre: "Sierra Caladora", _v: 2000, dia: 100.00, sem: 85.00, qui: 75.00, mes: 65.00, acc: { nombre: "Hoja de Caladora", dia: 28.89, sem: 24.56, qui: 21.67, mes: 18.78 } },
     { id: "motosierra", nombre: "Motosierra", _v: 10000, dia: 500.00, sem: 425.00, qui: 375.00, mes: 325.00, acc: null },
     { id: "router", nombre: "Router Mediano", _v: 6669, dia: 333.45, sem: 283.43, qui: 250.09, mes: 216.74, acc: { nombre: "Broca para Router", dia: 150.00, sem: 127.50, qui: 112.50, mes: 97.50 } },
     { id: "mototool", nombre: "Mototool", _v: 2500, dia: 125.00, sem: 106.25, qui: 93.75, mes: 81.25, acc: { nombre: "Kit Accesorios Mototool", dia: 8.36, sem: 7.10, qui: 6.27, mes: 5.43 } },
     { id: "pistola-calor", nombre: "Pistola de Calor", _v: 3700, dia: 185.00, sem: 157.25, qui: 138.75, mes: 120.25, acc: null },
-    { id: "esmeril-9", nombre: "Esmeriladora 9"", _v: 3500, dia: 175.00, sem: 148.75, qui: 131.25, mes: 113.75, acc: null },
+    { id: "esmeril-9", nombre: 'Esmeriladora 9"', _v: 3500, dia: 175.00, sem: 148.75, qui: 131.25, mes: 113.75, acc: null },
     { id: "taladro", nombre: "Taladro Eléctrico", _v: 2500, dia: 125.00, sem: 106.25, qui: 93.75, mes: 81.25, acc: null },
     { id: "taladro-ina", nombre: "Taladro Inalámbrico", _v: 4000, dia: 200.00, sem: 170.00, qui: 150.00, mes: 130.00, acc: null },
     { id: "atornillador", nombre: "Atornillador Eléctrico", _v: 4000, dia: 200.00, sem: 170.00, qui: 150.00, mes: 130.00, acc: null },
@@ -533,11 +533,6 @@
     { id: "tripode", nombre: "Trípode", _v: 1000, dia: 50.00, sem: 42.50, qui: 37.50, mes: 32.50, acc: null },
     { id: "escalera", nombre: "Escalera de 8 pies", _v: 6000, dia: 300.00, sem: 255.00, qui: 225.00, mes: 195.00, acc: null }
   ];
-
-  const toolSelect = document.getElementById("toolSelect");
-  const daysInput = document.getElementById("daysInput");
-  const accBox = document.getElementById("accBox");
-  const accCheck = document.getElementById("accCheck");
 
   function fmtC(num) {
     return "C$ " + num.toLocaleString("es-NI", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -556,15 +551,30 @@
     return { key: "dia", pctDesc: 0, label: "Tarifa estándar por día (1 a 6 días)", factorGarantia: 1.10, isDiscount: false };
   }
 
+  function setDays(num) {
+    document.getElementById("daysInput").value = num;
+    calculate();
+  }
+
+  function onToolChange() {
+    document.getElementById("accCheck").checked = false;
+    calculate();
+  }
+
   function calculate() {
+    const toolSelect = document.getElementById("toolSelect");
+    const daysInput = document.getElementById("daysInput");
+    const accBox = document.getElementById("accBox");
+    const accCheck = document.getElementById("accCheck");
+
     const idx = parseInt(toolSelect.value, 10);
     const eq = EQUIPOS[isNaN(idx) ? 0 : idx] || EQUIPOS[0];
     let days = parseInt(daysInput.value, 10);
     if (isNaN(days) || days < 1) days = 1;
     if (days > 90) { days = 90; daysInput.value = 90; }
 
-    document.querySelectorAll(".day-chip").forEach(btn => {
-      btn.classList.toggle("active", parseInt(btn.dataset.days, 10) === days);
+    document.querySelectorAll(".day-chip").forEach(function(btn) {
+      btn.classList.toggle("active", parseInt(btn.getAttribute("data-days"), 10) === days);
     });
 
     const tier = getTierInfo(days);
@@ -635,33 +645,25 @@
       depNote.textContent = "Se reembolsa al 100% al devolver el equipo sin daños ni piezas faltantes (presentando cédula vigente).";
     }
 
-    const accTextWa = (accCheck.checked && eq.acc) ? "\n• Accesorio: " + eq.acc.nombre + " (" + fmtC(accTotal) + ")" : "";
+    const accTextWa = (accCheck.checked && eq.acc) ? "
+• Accesorio: " + eq.acc.nombre + " (" + fmtC(accTotal) + ")" : "";
     const waMsg = encodeURIComponent(
-      "Hola Multiservicios RAPB, me gustaría consultar disponibilidad para alquilar:\n" +
-      "• Equipo: " + eq.nombre + "\n" +
-      "• Plazo: " + (days === 1 ? "1 día" : days + " días") + " (" + tier.label + ")" + accTextWa + "\n" +
-      "• Subtotal alquiler: " + fmtC(totalRent) + "\n" +
-      "• Depósito reembolsable: " + fmtC(deposit) + "\n" +
+      "Hola Multiservicios RAPB, me gustaría consultar disponibilidad para alquilar:
+" +
+      "• Equipo: " + eq.nombre + "
+" +
+      "• Plazo: " + (days === 1 ? "1 día" : days + " días") + " (" + tier.label + ")" + accTextWa + "
+" +
+      "• Subtotal alquiler: " + fmtC(totalRent) + "
+" +
+      "• Depósito reembolsable: " + fmtC(deposit) + "
+" +
       "• Total al retirar: " + fmtC(grandTotal)
     );
     document.getElementById("waQuoteBtn").href = "https://wa.me/" + WHATSAPP_NUM + "?text=" + waMsg;
   }
 
-  toolSelect.addEventListener("change", () => {
-    accCheck.checked = false;
-    calculate();
-  });
-  daysInput.addEventListener("input", calculate);
-  accCheck.addEventListener("change", calculate);
-
-  document.querySelectorAll(".day-chip").forEach(btn => {
-    btn.addEventListener("click", () => {
-      daysInput.value = btn.dataset.days;
-      calculate();
-    });
-  });
-
-  calculate();
+  window.addEventListener("DOMContentLoaded", calculate);
 </script>
 
 </body>
