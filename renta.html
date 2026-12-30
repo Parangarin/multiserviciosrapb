@@ -1,585 +1,674 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Renta de Equipo | Multiservicios RAPB</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Renta de Equipos | Multiservicios RAPB</title>
+  <link rel="icon" type="image/png" href="logo.png">
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-alt: #0b1120;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #0284c7;
-      --success: #22c55e;
-      --warning: #f59e0b;
+      --primary: #0f172a;
+      --secondary: #1e3a8a;
+      --accent: #eab308;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --whatsapp: #25d366;
+      --blue-btn: #2563eb;
+      --green-dark: #15803d;
     }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 1.5rem 1rem 3rem;
-    }
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-    }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.5rem;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
-    .btn-back {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--surface);
-      color: var(--text);
-      text-decoration: none;
-      padding: 0.5rem 1rem;
-      border-radius: 0.5rem;
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .btn-back:hover {
-      border-color: var(--accent);
-      background: #273549;
     }
     header {
-      margin-bottom: 1.75rem;
+      background: linear-gradient(rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.90)),
+                  url('https://lh3.googleusercontent.com/d/15CeQmlNQeztQmvqvoiq2HfpTp3oQNO8r=w1200') center/cover no-repeat;
+      color: #ffffff;
+      padding: 38px 20px 46px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
     }
-    h1 {
-      font-size: 1.9rem;
+    .top-pill {
+      display: inline-block;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: 32px;
       font-weight: 800;
-      margin: 0.5rem 0;
     }
-    .subtitle {
-      color: var(--muted);
-      font-size: 1rem;
+    header p {
+      margin: 0 auto 20px auto;
+      max-width: 600px;
+      color: #e2e8f0;
+      font-size: 15px;
     }
-    .grid {
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-back { background: rgba(255,255,255,0.12); color: #ffffff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-wa { background-color: var(--whatsapp); color: #0f172a; }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px 50px;
+    }
+    .panel {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: -24px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+    .layout-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
     }
-    @media (min-width: 768px) {
-      .grid {
-        grid-template-columns: 1.15fr 0.85fr;
-      }
+    @media (max-width: 820px) {
+      .layout-grid { grid-template-columns: 1fr; }
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 0.85rem;
-      padding: 1.35rem;
-    }
-    .card h2 {
-      font-size: 1.15rem;
-      margin-bottom: 1rem;
+    .section-title {
+      margin: 0 0 16px 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 8px;
     }
     .form-group {
-      margin-bottom: 1.1rem;
+      margin-bottom: 16px;
     }
     label {
       display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 0.4rem;
-      color: #e2e8f0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
     }
     select, input[type="number"] {
       width: 100%;
-      background: var(--surface-alt);
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      background: #ffffff;
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 0.5rem;
-      padding: 0.65rem 0.8rem;
-      font-size: 0.95rem;
       outline: none;
     }
     select:focus, input[type="number"]:focus {
-      border-color: var(--accent);
+      border-color: var(--blue-btn);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
     .quick-days {
       display: flex;
-      gap: 0.5rem;
-      margin-top: 0.5rem;
       flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
     }
-    .day-pill {
-      background: var(--surface-alt);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 0.45rem;
-      padding: 0.35rem 0.75rem;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .day-pill:hover, .day-pill.active {
-      border-color: var(--accent);
+    .day-chip {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
       color: var(--text);
-      background: rgba(56, 189, 248, 0.14);
+      cursor: pointer;
     }
-    .accessory-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 0.55rem;
-      padding: 0.8rem;
-      margin-top: 0.5rem;
+    .day-chip:hover { border-color: var(--blue-btn); }
+    .day-chip.active {
+      background: var(--primary);
+      color: var(--accent);
+      border-color: var(--primary);
+    }
+    .acc-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
       display: none;
     }
-    .accessory-label {
+    .acc-box.visible { display: block; }
+    .acc-check {
       display: flex;
-      align-items: center;
-      gap: 0.6rem;
+      align-items: flex-start;
+      gap: 10px;
       cursor: pointer;
-      font-size: 0.9rem;
       margin: 0;
     }
-    .accessory-label input {
-      width: 1.05rem;
-      height: 1.05rem;
-      accent-color: var(--accent);
+    .acc-check input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--blue-btn);
+    }
+    .tier-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .tier-badge.base {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .summary-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 20px;
     }
     .summary-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding: 0.6rem 0;
-      border-bottom: 1px solid rgba(51, 65, 85, 0.65);
-      font-size: 0.94rem;
+      align-items: baseline;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: 14px;
     }
-    .summary-row:last-of-type {
-      border-bottom: none;
+    .summary-row:last-of-type { border-bottom: none; }
+    .summary-row .val { font-weight: 700; color: var(--primary); text-align: right; }
+    .summary-row.discount .val { color: var(--green-dark); }
+    .deposit-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 14px 0;
     }
-    .summary-label {
-      color: var(--muted);
-    }
-    .summary-value {
-      font-weight: 700;
-    }
-    .discount-tag {
-      display: inline-block;
-      background: rgba(34, 197, 94, 0.15);
-      color: var(--success);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.15rem 0.5rem;
-      border-radius: 0.35rem;
-      margin-left: 0.35rem;
-    }
-    .total-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 0.65rem;
-      padding: 0.95rem;
-      margin: 1rem 0;
-    }
-    .total-main {
+    .deposit-top {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
+      font-weight: 800;
+      color: #92400e;
+      font-size: 15px;
     }
-    .total-main span:first-child {
-      font-size: 0.95rem;
+    .deposit-note {
+      margin: 5px 0 0 0;
+      font-size: 12px;
+      color: #78350f;
+      line-height: 1.4;
+    }
+    .total-retiro {
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+    .total-retiro-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .total-retiro-top span:first-child {
+      font-size: 13.5px;
       color: #cbd5e1;
       font-weight: 600;
     }
-    .total-amount {
-      font-size: 1.45rem;
+    .total-retiro-top span:last-child {
+      font-size: 22px;
       font-weight: 800;
       color: var(--accent);
     }
-    .deposit-note {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 0.45rem;
+    .total-retiro-sub {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 4px;
     }
-    .btn-whatsapp {
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .rule-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #475569;
+    }
+    .rule-item strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 3px;
+      font-size: 13.5px;
+    }
+    .maleta-banner {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--secondary);
+      border-radius: 12px;
+      padding: 13px 18px;
+      margin-bottom: 22px;
       display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 0.5rem;
-      width: 100%;
-      background: var(--success);
-      color: #052e16;
-      font-weight: 800;
-      font-size: 0.98rem;
-      padding: 0.85rem 1rem;
-      border: none;
-      border-radius: 0.6rem;
-      text-decoration: none;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-    .btn-whatsapp:hover {
-      opacity: 0.92;
-    }
-    .rules-card {
-      margin-top: 1.25rem;
-      background: rgba(245, 158, 11, 0.08);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 0.75rem;
-      padding: 1.1rem 1.25rem;
-    }
-    .rules-card h3 {
-      color: var(--warning);
-      font-size: 1rem;
-      margin-bottom: 0.5rem;
-    }
-    .rules-card ul {
-      padding-left: 1.2rem;
-      color: #e2e8f0;
-      font-size: 0.9rem;
-    }
-    .rules-card li {
-      margin-bottom: 0.35rem;
-    }
-    .promo-strip {
-      margin-top: 1.5rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 0.75rem;
-      padding: 0.95rem 1.2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      font-size: 0.92rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      font-size: 13.5px;
     }
-    .promo-strip a {
+    .maleta-banner a {
+      background: var(--primary);
       color: var(--accent);
+      padding: 7px 14px;
+      border-radius: 8px;
       font-weight: 700;
+      font-size: 13px;
       text-decoration: none;
-    }
-    .promo-strip a:hover {
-      text-decoration: underline;
     }
     footer {
-      margin-top: 2rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
       text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
+      padding: 24px 16px;
+      background: var(--primary);
+      color: #94a3b8;
+      font-size: 13.5px;
     }
-    footer a {
-      color: var(--text);
-      text-decoration: none;
-    }
-    footer a:hover {
-      color: var(--accent);
-    }
-    .payment-notice {
-      margin-top: 0.75rem;
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .poket-notice {
+      margin-top: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.45rem 0.9rem;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 12.5px;
       color: #e2e8f0;
     }
-    .card-badge {
+    .card-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-      background: #0f172a;
-      border: 1px solid var(--border);
-      padding: 0.15rem 0.55rem;
-      border-radius: 0.35rem;
+      gap: 5px;
+      background: #090d16;
+      border: 1px solid #334155;
+      padding: 2px 8px;
+      border-radius: 6px;
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 11.5px;
+      color: #ffffff;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="topbar">
-      <span class="badge">🛠️ RENTA DE EQUIPO Y HERRAMIENTAS</span>
-      <a href="index.html" class="btn-back">← Volver al inicio</a>
-    </div>
 
-    <header>
-      <h1>Cotizador de Alquiler de Herramientas</h1>
-      <p class="subtitle">Calculá al instante el valor de renta según los días que necesités. A mayor duración, mayor descuento aplicado.</p>
-    </header>
+<header>
+  <div class="top-pill">🛠️ RENTA DE EQUIPOS Y HERRAMIENTAS</div>
+  <h1>Cotizador de Alquiler</h1>
+  <p>Calculá el costo de alquiler por día, semana o mes con descuentos progresivos y garantía reembolsable.</p>
+  <div class="header-actions">
+    <a href="index.html" class="btn btn-back">← Volver al Catálogo y Taller</a>
+    <a href="https://maps.app.goo.gl/5djfsRYHnT1s2RZk6" target="_blank" rel="noopener noreferrer" class="btn btn-back">📍 Ubicación del Taller</a>
+  </div>
+</header>
 
-    <div class="grid">
-      <section class="card">
-        <h2>1. Elegí tu equipo y plazo</h2>
+<main>
+  <section class="panel">
+    <div class="layout-grid">
+      <div>
+        <h2 class="section-title">1. Configurá tu alquiler</h2>
 
         <div class="form-group">
-          <label for="toolSelect">Herramienta disponible</label>
+          <label for="toolSelect">Seleccioná la herramienta o equipo</label>
           <select id="toolSelect"></select>
         </div>
 
         <div class="form-group">
           <label for="daysInput">Cantidad de días de alquiler</label>
-          <input type="number" id="daysInput" min="1" max="90" value="1" />
+          <input type="number" id="daysInput" min="1" max="90" value="1">
           <div class="quick-days">
-            <button type="button" class="day-pill active" data-days="1">1 día</button>
-            <button type="button" class="day-pill" data-days="3">3 días</button>
-            <button type="button" class="day-pill" data-days="7">1 semana (7 días)</button>
-            <button type="button" class="day-pill" data-days="15">15 días</button>
-            <button type="button" class="day-pill" data-days="30">1 mes (30 días)</button>
+            <button type="button" class="day-chip active" data-days="1">1 día</button>
+            <button type="button" class="day-chip" data-days="3">3 días</button>
+            <button type="button" class="day-chip" data-days="7">7 días (-15%)</button>
+            <button type="button" class="day-chip" data-days="15">15 días (-25%)</button>
+            <button type="button" class="day-chip" data-days="30">30 días (-35%)</button>
           </div>
+          <div id="tierBadge" class="tier-badge base">Tarifa estándar por día</div>
         </div>
 
-        <div id="accessoryBox" class="accessory-box">
-          <label class="accessory-label">
-            <input type="checkbox" id="accessoryCheck" />
-            <span id="accessoryText">Incluir accesorio</span>
+        <div id="accBox" class="acc-box">
+          <label class="acc-check">
+            <input type="checkbox" id="accCheck">
+            <span>
+              <strong id="accName">Incluir accesorio</strong><br>
+              <span id="accPriceText" style="font-size:12.5px;color:#475569;"></span>
+            </span>
           </label>
         </div>
-      </section>
 
-      <section class="card">
-        <h2>2. Resumen de cotización</h2>
-
-        <div class="summary-row">
-          <span class="summary-label">Tarifa base por día:</span>
-          <span class="summary-value" id="dailyRateVal">C$ 0.00</span>
-        </div>
-
-        <div class="summary-row">
-          <span class="summary-label">Alquiler (<span id="daysLabel">1 día</span>):</span>
-          <span class="summary-value">
-            <span id="rentSubtotalVal">C$ 0.00</span>
-            <span id="discountBadge" class="discount-tag" style="display:none;"></span>
-          </span>
-        </div>
-
-        <div class="summary-row" id="accRow" style="display:none;">
-          <span class="summary-label" id="accNameLabel">Accesorio:</span>
-          <span class="summary-value" id="accVal">C$ 0.00</span>
-        </div>
-
-        <div class="summary-row">
-          <span class="summary-label">Depósito reembolsable:</span>
-          <span class="summary-value" id="depositVal">C$ 0.00</span>
-        </div>
-
-        <div class="total-box">
-          <div class="total-main">
-            <span>Total a entregar al retirar:</span>
-            <span class="total-amount" id="grandTotalVal">C$ 0.00</span>
+        <div class="rules-grid">
+          <div class="rule-item">
+            <strong>🪪 Cédula Vigente Obligatoria</strong>
+            Todo retiro requiere presentar cédula de identidad original vigente al momento de firmar la hoja de entrega.
           </div>
-          <p class="deposit-note">
-            El depósito de <strong id="depositInlineVal">C$ 0.00</strong> se te devuelve íntegro al regresar el equipo en buen estado.
+          <div class="rule-item">
+            <strong>🔄 Depósito 100% Reembolsable</strong>
+            Se devuelve íntegro al entregar el equipo limpio, completo y funcionando en buen estado.
+          </div>
+          <div class="rule-item">
+            <strong>📉 Menor Depósito a Más Días</strong>
+            A partir de 7 días baja el monto de garantía requerida al retirar el equipo.
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <h2 class="section-title">2. Resumen de cotización</h2>
+
+        <div class="summary-row">
+          <span>Equipo seleccionado</span>
+          <span class="val" id="sumTool">-</span>
+        </div>
+        <div class="summary-row">
+          <span>Duración</span>
+          <span class="val" id="sumDays">1 día</span>
+        </div>
+        <div class="summary-row">
+          <span>Tarifa diaria aplicada</span>
+          <span class="val" id="sumDailyRate">C$ 0.00</span>
+        </div>
+        <div class="summary-row" id="sumAccRow" style="display:none;">
+          <span id="sumAccLabel">Accesorio</span>
+          <span class="val" id="sumAccVal">C$ 0.00</span>
+        </div>
+        <div class="summary-row discount" id="sumSavingsRow" style="display:none;">
+          <span>Ahorro en alquiler por plazo</span>
+          <span class="val" id="sumSavings">- C$ 0.00</span>
+        </div>
+        <div class="summary-row">
+          <span><strong>Subtotal alquiler</strong></span>
+          <span class="val" id="sumRentTotal">C$ 0.00</span>
+        </div>
+
+        <div class="deposit-box">
+          <div class="deposit-top">
+            <span>🛡️ Depósito reembolsable</span>
+            <span id="sumDeposit">C$ 0.00</span>
+          </div>
+          <p class="deposit-note" id="depositRuleNote">
+            Se reembolsa al 100% al devolver el equipo sin daños ni piezas faltantes.
           </p>
         </div>
 
-        <a id="waLink" href="#" target="_blank" rel="noopener" class="btn-whatsapp">
-          📲 Solicitar reserva por WhatsApp
+        <div class="total-retiro">
+          <div class="total-retiro-top">
+            <span>Total a entregar al retirar</span>
+            <span id="sumGrandTotal">C$ 0.00</span>
+          </div>
+          <div class="total-retiro-sub" id="grandTotalNote">
+            Incluye alquiler + depósito reembolsable.
+          </div>
+        </div>
+
+        <a id="waQuoteBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa" style="width:100%;">
+          📲 Reservar esta cotización por WhatsApp
         </a>
-      </section>
-    </div>
-
-    <div class="rules-card">
-      <h3>📋 Requisitos y condiciones de garantía</h3>
-      <ul>
-        <li><strong>Cédula de identidad vigente obligatoria:</strong> Todo alquiler requiere presentar cédula original al retirar la herramienta.</li>
-        <li><strong>Depósito reembolsable de garantía:</strong> El depósito se reintegra al 100 % cuando devolvés el equipo completo, limpio y funcionando correctamente. Mientras más días alquilás, menor es el depósito requerido.</li>
-      </ul>
-    </div>
-
-    <div class="promo-strip">
-      <span>🧳 <strong>¿Piensas salir de vacaciones?</strong> Nuestro organizador te lleva de la mano.</span>
-      <a href="https://parangarin.github.io/mimaleta/" target="_blank" rel="noopener">Abrir Mi Maleta →</a>
-    </div>
-
-    <footer>
-      <p><strong>Multiservicios RAPB · Nicaragua</strong></p>
-      <p style="margin-top:0.35rem;">
-        <a href="https://wa.me/50589475333" target="_blank" rel="noopener">WhatsApp: 505 8947-5333</a> ·
-        <a href="https://www.tiktok.com/@multiservicios.rapb" target="_blank" rel="noopener">TikTok: @multiservicios.rapb</a> ·
-        <a href="index.html">Ubicación Maps</a>
-      </p>
-      <div class="payment-notice">
-        <span>💳 Aceptamos tarjetas de crédito y débito vía <strong>Pocket</strong>:</span>
-        <span class="card-badge">
-          <svg width="18" height="12" viewBox="0 0 24 16" fill="none" aria-hidden="true">
-            <rect width="24" height="16" rx="2" fill="#1A1F71"/>
-            <text x="12" y="11" fill="#FFFFFF" font-size="7" font-weight="bold" font-family="sans-serif" text-anchor="middle">VISA</text>
-          </svg>
-          Visa
-        </span>
-        <span class="card-badge">
-          <svg width="20" height="12" viewBox="0 0 24 16" fill="none" aria-hidden="true">
-            <circle cx="9" cy="8" r="6" fill="#EB001B"/>
-            <circle cx="15" cy="8" r="6" fill="#F79E1B" fill-opacity="0.88"/>
-          </svg>
-          Mastercard
-        </span>
       </div>
-    </footer>
+    </div>
+  </section>
+
+  <div class="maleta-banner">
+    <span>🧳 <strong>¿Piensas salir de vacaciones?</strong> Nuestro organizador te lleva de la mano para que no olvidés nada.</span>
+    <a href="https://parangarin.github.io/mimaleta/" target="_blank" rel="noopener noreferrer">Abrir Mi Maleta →</a>
   </div>
+</main>
 
-  <script>
-    const TOOLS = [
-      { name: "Esmeriladora 4 1/2", baseCost: 2500, day: 125, week: 743.75, month: 2437.5, acc: null },
-      { name: "Sierra Circular 7 1/2", baseCost: 3599.01, day: 179.95, week: 1133.69, month: 4048.89, acc: { name: "Disco Madera", day: 100, week: 595, month: 1950 } },
-      { name: "Cepillo eléctrico", baseCost: 3000, day: 150, week: 945, month: 3375, acc: null },
-      { name: "Caladora", baseCost: 2000, day: 100, week: 630, month: 2250, acc: { name: "Hoja Caladora", day: 28.89, week: 171.92, month: 563.43 } },
-      { name: "Motosierra", baseCost: 10000, day: 500, week: 3150, month: 11250, acc: null },
-      { name: "Router Mediano", baseCost: 6669, day: 333.45, week: 2100.74, month: 7502.63, acc: { name: "Broca Router", day: 150, week: 892.5, month: 2925 } },
-      { name: "Mototool", baseCost: 2500, day: 125, week: 787.5, month: 2812.5, acc: { name: "Accesorios Mototool", day: 8.36, week: 49.72, month: 162.94 } },
-      { name: "Pistola de Calor", baseCost: 3700, day: 185, week: 1165.5, month: 4162.5, acc: null },
-      { name: "Esmeril 9", baseCost: 3500, day: 175, week: 1102.5, month: 3937.5, acc: null },
-      { name: "Taladro", baseCost: 2500, day: 125, week: 787.5, month: 2812.5, acc: null },
-      { name: "Taladro Inalámbrico", baseCost: 4000, day: 200, week: 1260, month: 4500, acc: null },
-      { name: "Atornillador", baseCost: 4000, day: 200, week: 1260, month: 4500, acc: null },
-      { name: "Pistola de Impacto", baseCost: 5500, day: 275, week: 1732.5, month: 6187.5, acc: null },
-      { name: "Nivel Láser", baseCost: 2000, day: 100, week: 630, month: 2250, acc: null },
-      { name: "Trípode", baseCost: 1000, day: 50, week: 315, month: 1125, acc: null },
-      { name: "Escalera 8 pies", baseCost: 6000, day: 300, week: 1890, month: 6750, acc: null }
-    ];
+<footer>
+  <div>Multiservicios RAPB · Nicaragua</div>
+  <div style="margin-top:6px;">
+    <a href="https://wa.me/50589475333" target="_blank" rel="noopener noreferrer">WhatsApp: 505 8947-5333</a> · 
+    <a href="https://www.tiktok.com/@multiservicios.rapb?_r=1&_t=ZS-9CcJBb0OjhA" target="_blank" rel="noopener noreferrer">TikTok: @multiservicios.rapb</a> · 
+    <a href="https://maps.app.goo.gl/5djfsRYHnT1s2RZk6" target="_blank" rel="noopener noreferrer">Ubicación Maps</a>
+  </div>
+  <div class="poket-notice">
+    <span>💳 Aceptamos pagos con tarjeta de crédito y débito vía <strong>Pocket</strong>:</span>
+    <span class="card-pill">
+      <svg width="20" height="13" viewBox="0 0 24 16" fill="none" aria-hidden="true">
+        <rect width="24" height="16" rx="2" fill="#1A1F71"/>
+        <text x="12" y="11" fill="#FFFFFF" font-size="7" font-weight="bold" font-family="sans-serif" text-anchor="middle">VISA</text>
+      </svg>
+      Visa
+    </span>
+    <span class="card-pill">
+      <svg width="20" height="13" viewBox="0 0 24 16" fill="none" aria-hidden="true">
+        <circle cx="9" cy="8" r="6" fill="#EB001B"/>
+        <circle cx="15" cy="8" r="6" fill="#F79E1B" fill-opacity="0.9"/>
+      </svg>
+      Mastercard
+    </span>
+  </div>
+</footer>
 
-    const toolSelect = document.getElementById("toolSelect");
-    const daysInput = document.getElementById("daysInput");
-    const dayPills = document.querySelectorAll(".day-pill");
-    const accessoryBox = document.getElementById("accessoryBox");
-    const accessoryCheck = document.getElementById("accessoryCheck");
-    const accessoryText = document.getElementById("accessoryText");
+<script>
+  const WHATSAPP_NUM = "50589475333";
 
-    TOOLS.forEach((tool, idx) => {
+  // Catálogo de herramientas (el valor _v corresponde al respaldo interno del equipo y nunca se muestra al cliente)
+  const EQUIPOS = [
+    { id: "esmeril-4", nombre: "Esmeriladora 4 1/2"", _v: 2500, dia: 125.00, sem: 106.25, qui: 93.75, mes: 81.25, acc: null },
+    { id: "sierra-7", nombre: "Sierra Circular 7 1/2"", _v: 3599.01, dia: 179.95, sem: 152.96, qui: 134.96, mes: 116.97, acc: { nombre: "Disco para Madera", dia: 100.00, sem: 85.00, qui: 75.00, mes: 65.00 } },
+    { id: "cepillo", nombre: "Cepillo Eléctrico", _v: 3000, dia: 150.00, sem: 127.50, qui: 112.50, mes: 97.50, acc: null },
+    { id: "caladora", nombre: "Sierra Caladora", _v: 2000, dia: 100.00, sem: 85.00, qui: 75.00, mes: 65.00, acc: { nombre: "Hoja de Caladora", dia: 28.89, sem: 24.56, qui: 21.67, mes: 18.78 } },
+    { id: "motosierra", nombre: "Motosierra", _v: 10000, dia: 500.00, sem: 425.00, qui: 375.00, mes: 325.00, acc: null },
+    { id: "router", nombre: "Router Mediano", _v: 6669, dia: 333.45, sem: 283.43, qui: 250.09, mes: 216.74, acc: { nombre: "Broca para Router", dia: 150.00, sem: 127.50, qui: 112.50, mes: 97.50 } },
+    { id: "mototool", nombre: "Mototool", _v: 2500, dia: 125.00, sem: 106.25, qui: 93.75, mes: 81.25, acc: { nombre: "Kit Accesorios Mototool", dia: 8.36, sem: 7.10, qui: 6.27, mes: 5.43 } },
+    { id: "pistola-calor", nombre: "Pistola de Calor", _v: 3700, dia: 185.00, sem: 157.25, qui: 138.75, mes: 120.25, acc: null },
+    { id: "esmeril-9", nombre: "Esmeriladora 9"", _v: 3500, dia: 175.00, sem: 148.75, qui: 131.25, mes: 113.75, acc: null },
+    { id: "taladro", nombre: "Taladro Eléctrico", _v: 2500, dia: 125.00, sem: 106.25, qui: 93.75, mes: 81.25, acc: null },
+    { id: "taladro-ina", nombre: "Taladro Inalámbrico", _v: 4000, dia: 200.00, sem: 170.00, qui: 150.00, mes: 130.00, acc: null },
+    { id: "atornillador", nombre: "Atornillador Eléctrico", _v: 4000, dia: 200.00, sem: 170.00, qui: 150.00, mes: 130.00, acc: null },
+    { id: "pistola-impacto", nombre: "Pistola de Impacto", _v: 5500, dia: 275.00, sem: 233.75, qui: 206.25, mes: 178.75, acc: null },
+    { id: "nivel-laser", nombre: "Nivel Láser", _v: 2000, dia: 100.00, sem: 85.00, qui: 75.00, mes: 65.00, acc: null },
+    { id: "tripode", nombre: "Trípode", _v: 1000, dia: 50.00, sem: 42.50, qui: 37.50, mes: 32.50, acc: null },
+    { id: "escalera", nombre: "Escalera de 8 pies", _v: 6000, dia: 300.00, sem: 255.00, qui: 225.00, mes: 195.00, acc: null }
+  ];
+
+  const toolSelect = document.getElementById("toolSelect");
+  const daysInput = document.getElementById("daysInput");
+  const accBox = document.getElementById("accBox");
+  const accCheck = document.getElementById("accCheck");
+
+  function fmtC(num) {
+    return "C$ " + num.toLocaleString("es-NI", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function populateTools() {
+    toolSelect.innerHTML = "";
+    EQUIPOS.forEach((eq, idx) => {
       const opt = document.createElement("option");
       opt.value = idx;
-      opt.textContent = `${tool.name} — C$ ${tool.day.toFixed(2)} / día`;
+      opt.textContent = `${eq.nombre} (${fmtC(eq.dia)} / día)`;
       toolSelect.appendChild(opt);
     });
+  }
 
-    function fmt(num) {
-      return "C$ " + num.toLocaleString("es-NI", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function getTierInfo(days) {
+    if (days >= 30) {
+      return { key: "mes", pctDesc: 35, label: "Tarifa Mensual aplicada (35% de ahorro)", factorGarantia: 0.70, isDiscount: true };
     }
-
-    function calcTierPrice(item, days) {
-      if (days >= 30) {
-        return (item.month / 30) * days;
-      } else if (days >= 7) {
-        return (item.week / 7) * days;
-      }
-      return item.day * days;
+    if (days >= 15) {
+      return { key: "qui", pctDesc: 25, label: "Tarifa Quincenal aplicada (25% de ahorro)", factorGarantia: 0.80, isDiscount: true };
     }
-
-    function updateQuote() {
-      const tool = TOOLS[parseInt(toolSelect.value, 10)];
-      let days = parseInt(daysInput.value, 10);
-      if (isNaN(days) || days < 1) days = 1;
-
-      dayPills.forEach(p => {
-        p.classList.toggle("active", parseInt(p.dataset.days, 10) === days);
-      });
-
-      if (tool.acc) {
-        accessoryBox.style.display = "block";
-        accessoryText.textContent = `Agregar ${tool.acc.name} (+${fmt(tool.acc.day)} / día)`;
-      } else {
-        accessoryBox.style.display = "none";
-        accessoryCheck.checked = false;
-      }
-
-      const regularRent = tool.day * days;
-      const finalRent = calcTierPrice(tool, days);
-      const savedPct = regularRent > 0 ? Math.round(((regularRent - finalRent) / regularRent) * 100) : 0;
-
-      let accTotal = 0;
-      if (tool.acc && accessoryCheck.checked) {
-        accTotal = calcTierPrice(tool.acc, days);
-        document.getElementById("accRow").style.display = "flex";
-        document.getElementById("accNameLabel").textContent = tool.acc.name + ":";
-        document.getElementById("accVal").textContent = fmt(accTotal);
-      } else {
-        document.getElementById("accRow").style.display = "none";
-      }
-
-      const totalRentWithAcc = finalRent + accTotal;
-      const targetGuarantee = tool.baseCost * 1.10;
-      const deposit = Math.max(0, targetGuarantee - finalRent);
-      const grandTotal = totalRentWithAcc + deposit;
-
-      document.getElementById("dailyRateVal").textContent = fmt(tool.day);
-      document.getElementById("daysLabel").textContent = days === 1 ? "1 día" : `${days} días`;
-      document.getElementById("rentSubtotalVal").textContent = fmt(finalRent);
-
-      const discountBadge = document.getElementById("discountBadge");
-      if (savedPct > 0) {
-        discountBadge.style.display = "inline-block";
-        discountBadge.textContent = `-${savedPct}% ahorro`;
-      } else {
-        discountBadge.style.display = "none";
-      }
-
-      document.getElementById("depositVal").textContent = fmt(deposit);
-      document.getElementById("depositInlineVal").textContent = fmt(deposit);
-      document.getElementById("grandTotalVal").textContent = fmt(grandTotal);
-
-      const accMsg = (tool.acc && accessoryCheck.checked) ? ` + ${tool.acc.name} (${fmt(accTotal)})` : "";
-      const waMsg = `Hola Multiservicios RAPB, me gustaría cotizar/reservar en renta:
-` +
-                    `• Equipo: ${tool.name}
-` +
-                    `• Plazo: ${days === 1 ? "1 día" : days + " días"}
-` +
-                    `• Alquiler: ${fmt(finalRent)}${accMsg}
-` +
-                    `• Depósito reembolsable: ${fmt(deposit)}
-` +
-                    `• Total al retirar: ${fmt(grandTotal)}
-` +
-                    `Cuento con mi cédula vigente.`;
-      document.getElementById("waLink").href = `https://wa.me/50589475333?text=${encodeURIComponent(waMsg)}`;
+    if (days >= 7) {
+      return { key: "sem", pctDesc: 15, label: "Tarifa Semanal aplicada (15% de ahorro)", factorGarantia: 1.00, isDiscount: true };
     }
+    return { key: "dia", pctDesc: 0, label: "Tarifa estándar por día (1 a 6 días)", factorGarantia: 1.10, isDiscount: false };
+  }
 
-    toolSelect.addEventListener("change", () => {
-      accessoryCheck.checked = false;
-      updateQuote();
-    });
-    daysInput.addEventListener("input", updateQuote);
-    accessoryCheck.addEventListener("change", updateQuote);
-    dayPills.forEach(btn => {
-      btn.addEventListener("click", () => {
-        daysInput.value = btn.dataset.days;
-        updateQuote();
-      });
+  function calculate() {
+    const eq = EQUIPOS[parseInt(toolSelect.value, 10)] || EQUIPOS[0];
+    let days = parseInt(daysInput.value, 10);
+    if (isNaN(days) || days < 1) days = 1;
+    if (days > 90) { days = 90; daysInput.value = 90; }
+
+    document.querySelectorAll(".day-chip").forEach(btn => {
+      btn.classList.toggle("active", parseInt(btn.dataset.days, 10) === days);
     });
 
-    updateQuote();
-  </script>
+    const tier = getTierInfo(days);
+    const tierBadge = document.getElementById("tierBadge");
+    tierBadge.textContent = tier.label;
+    tierBadge.className = "tier-badge" + (tier.isDiscount ? "" : " base");
+
+    // Accesorio compatible
+    let accTotal = 0;
+    let accBaseTotal = 0;
+    if (eq.acc) {
+      accBox.classList.add("visible");
+      const accRate = eq.acc[tier.key];
+      document.getElementById("accName").textContent = `Agregar ${eq.acc.nombre}`;
+      document.getElementById("accPriceText").textContent = `${fmtC(accRate)} / día según plazo elegido`;
+      if (accCheck.checked) {
+        accTotal = accRate * days;
+        accBaseTotal = eq.acc.dia * days;
+      }
+    } else {
+      accBox.classList.remove("visible");
+      accCheck.checked = false;
+    }
+
+    const dailyRate = eq[tier.key];
+    const toolRentTotal = dailyRate * days;
+    const baseRentTotal = (eq.dia * days) + accBaseTotal;
+    const totalRent = toolRentTotal + accTotal;
+    const savings = Math.max(0, baseRentTotal - totalRent);
+
+    // Cálculo progresivo de garantía para que a mayor plazo baje realmente el desembolso inicial:
+    // 1-6 días: Respaldo 110% (incluye alquiler) -> Depósito = (Costo * 1.10) - Alquiler
+    // 7-14 días: Respaldo 100% + alquiler -> Depósito = Costo * 1.00
+    // 15-29 días: Respaldo 80% + alquiler -> Depósito = Costo * 0.80
+    // 30+ días: Respaldo 70% + alquiler -> Depósito = Costo * 0.70
+    let deposit = 0;
+    if (days < 7) {
+      deposit = Math.max(eq._v * 0.25, (eq._v * 1.10) - totalRent);
+    } else {
+      deposit = eq._v * tier.factorGarantia;
+    }
+
+    const grandTotal = totalRent + deposit;
+
+    document.getElementById("sumTool").textContent = eq.nombre;
+    document.getElementById("sumDays").textContent = days === 1 ? "1 día" : `${days} días`;
+    document.getElementById("sumDailyRate").textContent = fmtC(dailyRate);
+
+    const sumAccRow = document.getElementById("sumAccRow");
+    if (accCheck.checked && eq.acc) {
+      sumAccRow.style.display = "flex";
+      document.getElementById("sumAccLabel").textContent = eq.acc.nombre;
+      document.getElementById("sumAccVal").textContent = fmtC(accTotal);
+    } else {
+      sumAccRow.style.display = "none";
+    }
+
+    const sumSavingsRow = document.getElementById("sumSavingsRow");
+    if (savings > 0.01) {
+      sumSavingsRow.style.display = "flex";
+      document.getElementById("sumSavings").textContent = "- " + fmtC(savings);
+    } else {
+      sumSavingsRow.style.display = "none";
+    }
+
+    document.getElementById("sumRentTotal").textContent = fmtC(totalRent);
+    document.getElementById("sumDeposit").textContent = fmtC(deposit);
+    document.getElementById("sumGrandTotal").textContent = fmtC(grandTotal);
+
+    const depNote = document.getElementById("depositRuleNote");
+    if (days >= 7) {
+      depNote.textContent = "Tarifa preferencial de garantía aplicada por alquiler extendido. Se devuelve íntegro al entregar el equipo en buen estado.";
+    } else {
+      depNote.textContent = "Se reembolsa al 100% al devolver el equipo sin daños ni piezas faltantes (presentando cédula vigente).";
+    }
+
+    const accTextWa = (accCheck.checked && eq.acc) ? `
+• Accesorio: ${eq.acc.nombre} (${fmtC(accTotal)})` : "";
+    const waMsg = encodeURIComponent(
+      `Hola Multiservicios RAPB, me gustaría consultar disponibilidad para alquilar:
+` +
+      `• Equipo: ${eq.nombre}
+` +
+      `• Plazo: ${days === 1 ? "1 día" : days + " días"} (${tier.label})${accTextWa}
+` +
+      `• Subtotal alquiler: ${fmtC(totalRent)}
+` +
+      `• Depósito reembolsable: ${fmtC(deposit)}
+` +
+      `• Total al retirar: ${fmtC(grandTotal)}`
+    );
+    document.getElementById("waQuoteBtn").href = `https://wa.me/${WHATSAPP_NUM}?text=${waMsg}`;
+  }
+
+  toolSelect.addEventListener("change", () => {
+    accCheck.checked = false;
+    calculate();
+  });
+  daysInput.addEventListener("input", calculate);
+  accCheck.addEventListener("change", calculate);
+
+  document.querySelectorAll(".day-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      daysInput.value = btn.dataset.days;
+      calculate();
+    });
+  });
+
+  populateTools();
+  calculate();
+</script>
+
 </body>
 </html>
