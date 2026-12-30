@@ -419,8 +419,8 @@
             Se devuelve íntegro al entregar el equipo limpio, completo y funcionando en buen estado.
           </div>
           <div class="rule-item">
-            <strong>📉 Menor Depósito a Más Días</strong>
-            A partir de 7 días baja el monto de garantía requerida al retirar el equipo.
+            <strong>📉 Descuento Progresivo en Garantía</strong>
+            El depósito disminuye por cada día adicional y obtiene descuentos especiales a partir de 7, 15 y 30 días.
           </div>
         </div>
       </div>
@@ -540,15 +540,15 @@
 
   function getTierInfo(days) {
     if (days >= 30) {
-      return { key: "mes", pctDesc: 35, label: "Tarifa Mensual aplicada (35% de ahorro)", factorGarantia: 0.70, isDiscount: true };
+      return { key: "mes", pctDesc: 35, label: "Tarifa Mensual aplicada (35% de ahorro en alquiler)", depDescPct: 18, isDiscount: true };
     }
     if (days >= 15) {
-      return { key: "qui", pctDesc: 25, label: "Tarifa Quincenal aplicada (25% de ahorro)", factorGarantia: 0.80, isDiscount: true };
+      return { key: "qui", pctDesc: 25, label: "Tarifa Quincenal aplicada (25% de ahorro en alquiler)", depDescPct: 12, isDiscount: true };
     }
     if (days >= 7) {
-      return { key: "sem", pctDesc: 15, label: "Tarifa Semanal aplicada (15% de ahorro)", factorGarantia: 1.00, isDiscount: true };
+      return { key: "sem", pctDesc: 15, label: "Tarifa Semanal aplicada (15% de ahorro en alquiler)", depDescPct: 7, isDiscount: true };
     }
-    return { key: "dia", pctDesc: 0, label: "Tarifa estándar por día (1 a 6 días)", factorGarantia: 1.10, isDiscount: false };
+    return { key: "dia", pctDesc: 0, label: "Tarifa estándar por día (1 a 6 días)", depDescPct: 0, isDiscount: false };
   }
 
   function setDays(num) {
@@ -604,11 +604,19 @@
     const totalRent = toolRentTotal + accTotal;
     const savings = Math.max(0, baseRentTotal - totalRent);
 
+    // Lógica exacta de garantía escalonada:
+    // • Días 1 a 6: Base de resguardo = (Costo + 10%), pero el total a entregar baja C$ 10 por cada día extra
+    //   (Ej. Esmeriladora 2500: Día 1 = 2625 dep + 125 alq = 2750; Día 2 = 2490 dep + 250 alq = 2740 ... Día 6 = 1940 dep + 750 alq = 2690)
+    // • Días 7 a 14: Se reinicia el depósito al 80% del costo con 7% de descuento (ej. 2000 * 0.93 = 1860) + alquiler
+    // • Días 15 a 29: Se aplica 12% de descuento sobre la garantía base (ej. 2000 * 0.88 = 1760) + alquiler
+    // • Días 30 o más: Se aplica 18% de descuento sobre la garantía base (ej. 2000 * 0.82 = 1640) + alquiler
     let deposit = 0;
     if (days < 7) {
-      deposit = Math.max(eq._v * 0.25, (eq._v * 1.10) - totalRent);
+      const targetGrandTotal = (eq._v * 1.10) - ((days - 1) * 10);
+      deposit = Math.max(eq._v * 0.40, targetGrandTotal - toolRentTotal);
     } else {
-      deposit = eq._v * tier.factorGarantia;
+      const baseDepositTier = eq._v * 0.80;
+      deposit = baseDepositTier * (1 - (tier.depDescPct / 100));
     }
 
     const grandTotal = totalRent + deposit;
@@ -640,9 +648,9 @@
 
     const depNote = document.getElementById("depositRuleNote");
     if (days >= 7) {
-      depNote.textContent = "Tarifa preferencial de garantía aplicada por alquiler extendido. Se devuelve íntegro al entregar el equipo en buen estado.";
+      depNote.textContent = "Incluye " + tier.depDescPct + "% de descuento en garantía por alquiler extendido. Se devuelve íntegro al entregar el equipo en buen estado.";
     } else {
-      depNote.textContent = "Se reembolsa al 100% al devolver el equipo sin daños ni piezas faltantes (presentando cédula vigente).";
+      depNote.textContent = "Incluye rebaja diaria por plazo. Se reembolsa al 100% al devolver el equipo sin daños ni piezas faltantes.";
     }
 
     const accTextWa = (accCheck.checked && eq.acc) ? "\n• Accesorio: " + eq.acc.nombre + " (" + fmtC(accTotal) + ")" : "";
